@@ -41,3 +41,5 @@ function formatSI(value, unit) {
 
     return `${Number(scaledValue.toPrecision(5))} ${prefix}${unit}`;
 }
+
+export { getNumber, formatSI };
