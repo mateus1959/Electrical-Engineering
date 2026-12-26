@@ -5,9 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/style.css">
     <script type="module" src="./js/secondaryParameters.js"></script>
-    <title>Document</title>
+    <title>Secondary Transmission Line Parameters</title>
 </head>
 <body>
-    
+    <h1>Secondary Transmission Line Parameters</h1>
+
+    <form id="calculator">
+    <h2>Primary Transmission Line Parameters</h2>
+
+    <label for="R">Resistance (Ω/m)</label>
+    <input id="R" type="text" required>
+
+    <label for="L">Inductance (H/m)</label>
+    <input id="L" type="text" required>
+
+    <label for="G">Conductance (S/m)</label>
+    <input id="G" type="text" required>
+
+    <label for="C">Capacitance (F/m)</label>
+    <input id="C" type="text" required>
+
+    <h2>Operating Conditions</h2>
+
+    <label for="frequency">Frequency (Hz)</label>
+    <input id="frequency" type="text" required>
+
+    <button type="submit">Enter</button>
+    </form>
+
+    <div id="output" class="results-grid"></div>
+
+    <button id="toggleNotation" disabled>SI prefixes</button>
+
+    <p id="status"></p>
 </body>
 </html>
