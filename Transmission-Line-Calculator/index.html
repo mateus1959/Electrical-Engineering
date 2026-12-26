@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Project</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module" src="./js/main.js"></script>
+<body>
+    <h1>Transmission Line Parameters</h1>
+    <form id="calculator">
+
+        <h2>Type & Geometry</h2>
+        <label for="lineType">Transmission line type</label>
+        <select id="lineType" required>
+            <option value="" disabled selected>Select a transmission line</option>
+            <option value="twoWire">Two-wire line</option>
+            <option value="coaxial">Coaxial line</option>
+            <option value="parallelPlate">Parallel-plate line</option>
+            <option value="microstrip">(Lossless) Microstrip line</option>
+        </select>
+        <!-- Two-wire inputs -->
+        <fieldset id="twoWire" class="line-inputs" hidden disabled>
+            <label for="d">Wire diameter (m)</label>
+            <input id="d" type="text" required>
+            <label for="D">Center-to-center spacing (m)</label>
+            <input id="D" type="text" required>
+        </fieldset>
+        <!-- Coaxial inputs -->
+        <fieldset id="coaxial" class="line-inputs" hidden disabled>
+            <label for="a">Outer radius of inner conductor (m)</label>
+            <input id="a" type="text" required>
+            <label for="b">Inner radius of outer conductor (m)</label>
+            <input id="b" type="text" required>
+        </fieldset>
+        <!-- Microstrip inputs -->
+        <fieldset id="microstrip" class="line-inputs" hidden disabled>
+            <label for="w">Width of the strip (m)</label>
+            <input id="w" type="text" required>
+            <label for="h">Thickness (height) of the dielectric layer (m)</label>
+            <input id="h" type="text" required>
+            <label for="epsilon_r">Effective Relative Permittivity (mixture air and dielectric)</label>
+            <input id="epsilon_r" type="text" required>
+        </fieldset>
+        
+
+        <h2>Conductor Properties</h2>
+
+        <label for="Rs">Surface resistance (Ω)</label>
+        <input id="Rs" type="text" required>
+
+        <label for="uc">Magnetic permeability (H/m)</label>
+        <input id="uc" type="text" required>
+
+        <label for="sigmac">Electrical conductivity (S/m)</label>
+        <input id="sigmac" type="text" required>
+
+        <h2>Dielectric Properties</h2>
+
+        <label for="ud">Magnetic permeability (H/m)</label>
+        <input id="ud" type="text" required>
+
+        <label for="sigmad">Electrical conductivity (S/m)</label>
+        <input id="sigmad" type="text" required>
+
+        <label for="e">Electrical permittivity (F/m)</label>
+        <input id="e" type="text" required>
+
+        <h2>Operating Conditions</h2>
+
+        <label for="frequency">Frequency (Hz)</label>
+        <input id="frequency" type="text" required>
+
+        <button type="submit">Enter</button>
+    </form>
+    <div id="output" class="results-grid">
+        <p id="resistance"></p>
+        <p id="inductance"></p>
+        <p id="conductance"></p>
+        <p id="capacitance"></p>
+    </div>
+    <button id="toggleNotation" disabled>SI prefixes</button>
+    <p id="status"></p>
+</body>
+</html>

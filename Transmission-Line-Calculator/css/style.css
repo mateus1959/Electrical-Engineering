@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #181818;
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #ffffff;
+    font-size: 28px;
+}
+
+h2 {
+    color: #b8b8b8;
+    font-size: 18px;
+    margin-top: 28px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #404040;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #cccccc;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    background-color: #292929;
+    color: #ffffff;
+    border: 1px solid #484848;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #999999;
+    background-color: #303030;
+}
+
+button {
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+    background-color: #dddddd;
+    color: #181818;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #ffffff;
+}
+
+p {
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    background-color: #292929;
+    color: #ffffff;
+    border: 1px solid #484848;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.line-inputs {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.result-card {
+    background-color: #173528;
+    border: 1px solid #2d5540;
+    border-radius: 10px;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.result-card h3 {
+    color: #e0f0e6;
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.result-description {
+    color: #9bbbab;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.result-value {
+    color: #a7f3c0;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #31513f;
+}
+
+@media (max-width: 600px) {
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+}
