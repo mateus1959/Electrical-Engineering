@@ -19,7 +19,7 @@ function effectiveRelativePermittivity(epsilon_r, s){
           );
     let epsilon_eff = (epsilon_r + 1) / 2
                         + ((epsilon_r - 1) / 2)
-                        * Math.pow((1 + 10 / 2), -x*y);
+                        * Math.pow((1 + 10 / s), -x*y);
     return epsilon_eff;
 }
 

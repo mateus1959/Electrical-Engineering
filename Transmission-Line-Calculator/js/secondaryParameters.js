@@ -3,7 +3,7 @@ import { getNumber, formatSI } from "./utils.js";
 let usePolar = false;
 
 function calculateSecondaryParameters(R, L, G, C, f) {
-    const w = 2 * Math.PI * f;
+    const w = 2 * Math.PI * f; // angular frequency
 
     // Real and imaginary components of gamma squared
     const x = R * G - w * w * L * C;
