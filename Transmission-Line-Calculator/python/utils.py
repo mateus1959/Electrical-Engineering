@@ -15,7 +15,8 @@ def initial_patch_width(f0: float, er: float) -> float:
     lambda_0 = free_space_wavelength(f0)
     return (lambda_0 / 2) * math.sqrt(2 / (er + 1))
 
-def epsilon_effective(f0, er, h):
-    """Calculate the effective relative permittivity. This quantity accounts for the mixture substrate + air"""
-    w = initial_patch_width(f0, er)
-    return (er + 1) / 2 + (er - 1) / 2 *(1 + 12 * h/w) ** (-1/2)
+def epsilon_effective(w: float, er: float, h: float) -> float:
+    """Calculate the effective relative permittivity, accounting
+    for the electric field distribution between substrate and air."""
+
+    return (er + 1) / 2 + (er - 1) / (2 * math.sqrt(1 + 12 * h / w))
