@@ -1,6 +1,5 @@
 import utils
 
-
 def main():
     # Design specifications
     f0 = 2.45e9  # Center frequency (Hz)
