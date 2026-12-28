@@ -8,24 +8,72 @@ EPSILON_0 = 8.8541878e-12  # Permittivity of free space (F/m)
 C = 299792458             # Speed of light in vacuum (m/s)
 
 def free_space_wavelength(f0: float) -> float:
-    """Calculate the free-space wavelength in meters."""
+    """Calculate the free-space wavelength in meters.
+
+    Args:
+        f0 (float): Target operating frequency of the antenna, in hertz (Hz).
+
+    Returns:
+        float: Free-space wavelength in meters (m).
+    """
     return C / f0
 
 def initial_patch_width(f0: float, er: float) -> float:
-    """Calculate the initial patch width in meters."""
+    """Calculate the initial patch width in meters.
+
+    Args:
+        f0 (float): Target operating frequency of the antenna, in hertz (Hz).
+        er (float): Relative permittivity (dielectric constant) of the
+            substrate material, i.e., its permittivity divided by that of
+            free space. Dimensionless.
+
+    Returns:
+        float: Initial width of the radiating patch, in meters (m).
+    """
     lambda_0 = free_space_wavelength(f0)
     return (lambda_0 / 2) * math.sqrt(2 / (er + 1))
 
 def epsilon_effective(w: float, er: float, h: float) -> float:
     """Calculate the effective relative permittivity, accounting
-    for the electric field distribution between substrate and air."""
+    for the electric field distribution between substrate and air.
+
+    Args:
+        w (float): Physical width of the microstrip conductor (the
+            radiating patch when used for the patch calculation), in
+            meters (m).
+        er (float): Relative permittivity (dielectric constant) of the
+            substrate material, i.e., its permittivity divided by that of
+            free space. Dimensionless.
+        h (float): Dielectric substrate thickness measured between the
+            microstrip conductor and the ground plane, in meters (m).
+
+    Returns:
+        float: Effective relative permittivity of the microstrip
+            structure. Dimensionless.
+    """
 
     return (er + 1) / 2 + (er - 1) / (2 * math.sqrt(1 + 12 * h / w))
 
 def physical_patch_length(f0: float, w: float, h: float,
                           epsilon_eff: float) -> float:
     """Calculate the physical patch length in meters, accounting
-    for the fringing fields at the radiating edges."""
+    for the fringing fields at the radiating edges.
+
+    Args:
+        f0 (float): Target operating frequency of the antenna, in hertz (Hz).
+        w (float): Physical width of the radiating patch, measured parallel
+            to its radiating edges, in meters (m).
+        h (float): Dielectric substrate thickness between the radiating
+            patch and ground plane, in meters (m).
+        epsilon_eff (float): Effective relative permittivity of the patch
+            structure, accounting for fields in both the dielectric and
+            air. Dimensionless.
+
+    Returns:
+        tuple: Physical patch length, effective resonant patch length, and
+            length extension due to fringing fields at one radiating edge,
+            respectively, all in meters (m).
+    """
 
     # Effective resonant patch length
     l_eff = free_space_wavelength(f0) / (2 * math.sqrt(epsilon_eff))
@@ -42,7 +90,23 @@ def physical_patch_length(f0: float, w: float, h: float,
 
 def microstrip_feed_width(z0: float, er: float, h: float) -> float:
     """Calculate the microstrip feed line width in meters
-    for a given characteristic impedance, when w/h < 2."""
+    for a given characteristic impedance, when w/h < 2.
+
+    Args:
+        z0 (float): Desired characteristic impedance of the microstrip
+            feed line, in ohms (Ω).
+        er (float): Relative permittivity (dielectric constant) of the
+            substrate material. Dimensionless.
+        h (float): Dielectric substrate thickness between the feed line
+            and ground plane, in meters (m).
+
+    Returns:
+        float: Estimated physical width of the feed line, in meters (m).
+
+    Note:
+        This expression is intended for the narrow-line regime, where
+        the calculated feed width divided by h is less than 2.
+    """
 
     a = (
         (z0 / 60) * math.sqrt((er + 1) / 2)
@@ -53,14 +117,37 @@ def microstrip_feed_width(z0: float, er: float, h: float) -> float:
 
 def patch_edge_resistance(f0: float, w: float, l: float) -> float:
     """Calculate the resonant input resistance at the
-    radiating edge of the patch in ohms."""
+    radiating edge of the patch in ohms.
+
+    Args:
+        f0 (float): Frequency at which the patch is assumed to resonate,
+            in hertz (Hz). Used to calculate the free-space wavenumber.
+        w (float): Physical width of the rectangular radiating patch,
+            equal to the length of each radiating slot in the model, in
+            meters (m).
+        l (float): Physical length of the patch, corresponding to the
+            separation between its two radiating slots, in meters (m).
+
+    Returns:
+        float: Estimated resonant input resistance at the radiating edge,
+            in ohms (Ω), including individual and mutual radiation
+            conductance of the two slots.
+    """
 
     lambda_0 = free_space_wavelength(f0)
     k0 = 2 * math.pi / lambda_0  # Free-space wavenumber (rad/m)
 
     def integrand(theta):
-        """Represents the mathematical expression inside the integral 
-        used to calculate radiation conductance (G1)"""
+        """Evaluate the integrand for individual-slot radiation conductance (G1).
+
+        Args:
+            theta (float): Angular integration variable in the radiation
+                conductance expression, in radians (rad), ranging from 0
+                to pi.
+
+        Returns:
+            float: Value of the dimensionless integrand at theta.
+        """
         cos_theta = math.cos(theta)
         a = k0 * w / 2
 
@@ -77,6 +164,17 @@ def patch_edge_resistance(f0: float, w: float, l: float) -> float:
 
     # Mutual radiation conductance between the two slots
     def mutual_integrand(theta):
+        """Evaluate the integrand for mutual radiation conductance (G12).
+
+        Args:
+            theta (float): Angular integration variable in the mutual
+                conductance expression, in radians (rad), ranging from 0
+                to pi.
+
+        Returns:
+            float: Value of the dimensionless integrand including the
+                zeroth-order Bessel function of the first kind.
+        """
         return integrand(theta) * scipy.special.j0(k0 * l * math.sin(theta))
 
     g12 = scipy.integrate.quad(mutual_integrand, 0, math.pi)[0] / (120 * math.pi**2)
@@ -85,7 +183,23 @@ def patch_edge_resistance(f0: float, w: float, l: float) -> float:
 
 def inset_feed_depth(l: float, r_edge: float, z0: float) -> float:
     """Calculate the inset feed depth in meters required
-    to match the antenna to the feed line impedance."""
+    to match the antenna to the feed line impedance.
+
+    Args:
+        l (float): Physical length of the radiating patch, measured
+            perpendicular to the radiating edges, in meters (m).
+        r_edge (float): Estimated resonant input resistance at the
+            radiating edge of the patch, in ohms (Ω).
+        z0 (float): Desired characteristic impedance of the feed line,
+            in ohms (Ω). Must be positive and no greater than r_edge.
+
+    Returns:
+        float: Estimated distance from the radiating edge into the patch
+            to the feed point, in meters (m).
+
+    Raises:
+        ValueError: If z0 is not positive or is greater than r_edge.
+    """
 
     if not 0 < z0 <= r_edge:
         raise ValueError("Feed impedance must be positive and no greater than edge resistance.")
