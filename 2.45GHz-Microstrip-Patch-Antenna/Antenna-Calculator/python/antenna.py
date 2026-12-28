@@ -17,8 +17,8 @@ def main():
     y0 = utils.inset_feed_depth(l, r_edge, z0)
 
     # Results
-    print(f"Initial patch width: {w * 1000:.2f} mm")
     print(f"Free-space wavelength: {lambda_0 * 1000:.2f} mm")
+    print(f"Initial patch width: {w * 1000:.2f} mm")
     print(f"Effective relative permittivity: {epsilon_eff:.2f}")
     print(f"Effective patch length: {l_eff * 1000:.2f} mm")
     print(f"Length extension per edge: {delta_l * 1000:.2f} mm")
