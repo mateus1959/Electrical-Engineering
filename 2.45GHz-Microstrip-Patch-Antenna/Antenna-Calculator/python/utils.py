@@ -266,3 +266,17 @@ def ground_plane_margin(h: float, factor: float) -> float:
         raise ValueError("Substrate thickness and scaling factor must be positive.")
 
     return factor * h
+
+def groun_plane_width(w: float, margin: float) -> float:
+    """Calculate the width of the ground plane
+
+    Args:
+        w (float): Physical width of the radiating patch, measured parallel
+            to its radiating edges, in meters (m).
+        margin (float): Ground plane margin measured outward from the
+            corresponding patch edge (m).
+    Returns:
+        float: Ground plane width (m).
+    """
+
+    return w + 2 * margin
