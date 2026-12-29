@@ -244,19 +244,25 @@ def total_feed_length(l_external: float, y0: float) -> float:
 
     return l_external + y0
 
-def ground_plane_margin(h: float, factor: float) -> float:
-    """Calculate the ground plane margin around the non-feed
-    edges of the radiating patch.
+def ground_plane_margin(h: float, factor: float, w: float, l: float, l_external: float) -> float:
+    """Calculate the ground plane dimensions.
 
     Args:
         h (float): Dielectric substrate thickness between the
             radiating patch and the ground plane (m).
         factor (float): Dimensionless scaling factor applied
             to the substrate thickness.
-
-    Returns:
-        float: Ground plane margin measured outward from the
+        w (float): Physical width of the radiating patch, measured parallel
+            to its radiating edges, in meters (m).
+        l (float): Patch length (m).
+        l_external (float): External feed line length (m).
+        margin (float): Ground plane margin measured outward from the
             corresponding patch edge (m).
+    Returns:
+        margin (float): Ground plane margin measured outward from the
+            corresponding patch edge (m).
+        w_g (float): Ground plane width (m).
+        l_g (float): Ground plane length (m).
 
     Raises:
         ValueError: If either input is nonpositive.
@@ -265,18 +271,8 @@ def ground_plane_margin(h: float, factor: float) -> float:
     if h <= 0 or factor <= 0:
         raise ValueError("Substrate thickness and scaling factor must be positive.")
 
-    return factor * h
+    margin = factor * h 
+    w_g = w + 2 * margin
+    l_g = l + l_external + margin
 
-def groun_plane_width(w: float, margin: float) -> float:
-    """Calculate the width of the ground plane
-
-    Args:
-        w (float): Physical width of the radiating patch, measured parallel
-            to its radiating edges, in meters (m).
-        margin (float): Ground plane margin measured outward from the
-            corresponding patch edge (m).
-    Returns:
-        float: Ground plane width (m).
-    """
-
-    return w + 2 * margin
+    return margin, w_g, l_g
