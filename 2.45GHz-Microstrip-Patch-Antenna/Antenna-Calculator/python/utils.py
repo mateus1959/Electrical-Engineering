@@ -244,35 +244,47 @@ def total_feed_length(l_external: float, y0: float) -> float:
 
     return l_external + y0
 
-def ground_plane_dimensions(h: float, factor: float, w: float, l: float, l_external: float) -> float:
-    """Calculate the ground plane dimensions.
+def ground_plane_dimensions(h: float, factor: float, w: float,
+                            l: float, l_external: float
+                            ) -> tuple[float, float, float]:
+    """Calculate the initial ground plane dimensions in meters.
 
     Args:
         h (float): Dielectric substrate thickness between the
             radiating patch and the ground plane (m).
         factor (float): Dimensionless scaling factor applied
             to the substrate thickness.
-        w (float): Physical width of the radiating patch, measured parallel
-            to its radiating edges, in meters (m).
-        l (float): Patch length (m).
-        l_external (float): External feed line length (m).
-        margin (float): Ground plane margin measured outward from the
-            corresponding patch edge (m).
+        w (float): Physical width of the radiating patch (m).
+        l (float): Physical length of the radiating patch (m).
+        l_external (float): Feed line length extending from the
+            radiating edge of the patch to the PCB edge (m).
+
     Returns:
-        margin (float): Ground plane margin measured outward from the
-            corresponding patch edge (m).
-        w_g (float): Ground plane width (m).
-        l_g (float): Ground plane length (m).
+        tuple: Ground plane margin, width, and length,
+            respectively, all in meters (m).
 
     Raises:
-        ValueError: If either input is nonpositive.
+        ValueError: If the substrate thickness, scaling factor,
+            or patch dimensions are nonpositive, or if the
+            external feed line length is negative.
+
+    Note:
+        The margin is applied to the three non-feed edges
+        of the radiating patch.
     """
 
     if h <= 0 or factor <= 0:
         raise ValueError("Substrate thickness and scaling factor must be positive.")
 
-    margin = factor * h 
+    if w <= 0 or l <= 0:
+        raise ValueError("Patch dimensions must be positive.")
+
+    if l_external < 0:
+        raise ValueError("External feed line length must be nonnegative.")
+
+    margin = factor * h
     w_g = w + 2 * margin
     l_g = l + l_external + margin
 
     return margin, w_g, l_g
+
