@@ -16,7 +16,7 @@ def main():
     epsilon_eff = utils.epsilon_effective(w, er, h)
     l, l_eff, delta_l = utils.physical_patch_length(f0, w, h, epsilon_eff)
     w_feed = utils.microstrip_feed_width(z0, er, h)
-    r_edge = utils.patch_edge_resistance(f0, w, l)
+    r_edge, g1, g12 = utils.patch_edge_resistance(f0, w, l)
     y0 = utils.inset_feed_depth(l, r_edge, z0)
     w_notch = utils.total_notch_width(g, w_feed)
     l_feed = utils.total_feed_length(l_external, y0)
@@ -32,6 +32,8 @@ def main():
         ("Physical patch length", l * 1000, "mm"),
         ("Feed line width", w_feed * 1000, "mm"),
         ("Edge input resistance", r_edge, "Ω"),
+        ("Individual-slot conductance", g1 * 1000, "mS"),
+        ("Mutual-slot conductance", g12 * 1000, "mS"),
         ("Inset feed depth", y0 * 1000, "mm"),
         ("Total notch width", w_notch * 1000, "mm"),
         ("Total feed line length", l_feed * 1000, "mm"),
@@ -46,7 +48,8 @@ def main():
     print("-" * 55)
 
     for parameter, value, unit in results:
-        print(f"{parameter:<35} {value:>10.2f} {unit:<6}")
+        precision = 4 if unit == "mS" else 2
+        print(f"{parameter:<35} {value:>10.{precision}f} {unit:<6}")
 
     print("=" * 55)
 
