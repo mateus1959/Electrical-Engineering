@@ -12,36 +12,36 @@ Potential applications include integration with Wi-Fi transceivers, ESP32 develo
 
 ## Specifications
 
-| **Parameter**           | **Design Requirement**       |
-|-------------------------|------------------------------|
-| Antenna type            | Rectangular microstrip patch |
-| Center frequency        | 2.45 GHz                     |
-| Feed technique          | Inset microstrip feed        |
-| Input impedance         | 50 Ω                         |
-| PCB layers              | 2                            |
-| Substrate               | FR-4, tentatively            |
-| Connector               | SMA                          |
-| S11 at center frequency | \<= -10 dB                   |
-| Polarization            | Linear                       |
-| Radiation direction     | Broadside                    |
+| **Parameter**                      | **Design Requirement**       |
+|------------------------------------|------------------------------|
+| Antenna type                       | Rectangular microstrip patch |
+| Center frequency                   | 2.45 GHz                     |
+| Feed technique                     | Inset microstrip feed        |
+| Input impedance                    | 50 Ω                         |
+| PCB layers                         | 2                            |
+| Substrate                          | FR-4, tentatively            |
+| Connector                          | SMA                          |
+| Magnitude of S₁₁ in dB at 2.45 GHz | \<= -10 dB                   |
+| Polarization                       | Linear                       |
+| Radiation direction                | Broadside                    |
 
 # 2 Operating Principles
 
 This antenna is basically made up of a rectangular metal (copper) patch which has the property of being able to radiate electromagnetic waves.
 
-\- Why does a rectangular metal patch radiate electromagnetic waves?
+- Why does a rectangular metal patch radiate electromagnetic waves?
 
-\- Why does the patch length determine its resonant frequency?
+- Why does the patch length determine its resonant frequency?
 
-\- What is the purpose of the dielectric substrate? The purpose of the dielectric substrate is to create a nonconducting space between the two conducting copper regions, namely the strip and the ground plane.
+- What is the purpose of the dielectric substrate? The purpose of the dielectric substrate is to create a nonconducting space between the two conducting copper regions, namely the strip and the ground plane.
 
-\- Why does the antenna require a ground plane? The ground plane constitutes the negative pole of the antenna where the electric field lines end. There must be polarity of charge for the existence of the electric field between the microstrip patch and the ground plane.
+- Why does the antenna require a ground plane? The ground plane provides a reference conductor and a return path for the RF current. Together with the radiating patch and dielectric substrate, it establishes the electromagnetic field configuration of the antenna
 
-\- Why does moving the feed point help achieve a 50 Ω input impedance?
+- Why does moving the feed point help achieve a 50 Ω input impedance?
 
 # 3 Analytical Design
 
-I select JLCPCB as the intended PCB manufacturer. According to its published manufacturing specifications, its standard two-layer FR-4 PCB has a nominal relative permittivity of 4.5. This value is adopted for the preliminary analytical design and electromagnetic simulation, pending confirmation of the specific laminate's dielectric properties.
+I select JLCPCB as the intended PCB manufacturer. According to its published [manufacturing specifications](https://jlcpcb.com/capabilities/pcb-capabilities/), its standard two-layer FR-4 PCB has a nominal relative permittivity of 4.5. This value is adopted for the preliminary analytical design and electromagnetic simulation, pending confirmation of the specific laminate's dielectric properties.
 
 **Design inputs:** $`f_{0} = 2.45`$ GHz (target operating frequency); $`\varepsilon_{r} = 4.5`$ (substrate relative permittivity); $`h = 1.6`$ mm (substrate thickness); $`Z_{0} = 50`$ Ω (feed line characteristic impedance).
 
@@ -157,7 +157,7 @@ Where:
 - $`A`$: Dimensionless intermediate parameter used to calculate the width.
 - $`e`$: Base of the natural logarithm (dimensionless).
 
-The coefficient 60 has units of ohms. Valid for $`W_{\mathrm{feed}}/h < 2`$. The calculated ratio is 1.912.
+The coefficient 60 has units of ohms. Valid for $`W_{\mathrm{feed}}/h < 2`$. The calculated ratio is 1.880.
 
 **Calculated result:** 3.01 mm.
 
@@ -205,7 +205,7 @@ At $`\theta = \pi/2`$, the sine-to-cosine quotient has a removable singularity; 
 
 **Software implementation:** [utils.py — patch_edge_resistance()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L54-L84)
 
-## 3.g Inset 
+## 3.g Inset Feed Geometry 
 
 The inset feed depth required to match the patch input resistance to the feed line impedance is estimated using the cosine-squared resistance model:
 
@@ -250,7 +250,7 @@ Where
 
 ## 3.h Microstrip feed line length 
 
-The total microstrip feed line length will be the inset depth added to the external feed line length. The external feed line length is the length of the microstrip feed line extending beyond the patch, quantity which I arbitrarily set to 10 mm initially. But it is passive of future change after simulation.
+The total microstrip feed line length will be the inset depth added to the external feed line length. The external feed line length is the length of the microstrip feed line extending beyond the patch, quantity which I arbitrarily set to 10 mm initially. This initial value may be revised following electromagnetic simulation.
 
 ``` math
 L_{feed} = y_{0} + L_{external}
@@ -298,13 +298,13 @@ Where:
 
 **Calculated results:**
 
-- $`\mathbf{m = \ }`$**4.80mm**
+- $`\mathbf{m = \ }`$**4.80 mm**
 
 - $`\mathbf{W}_{\mathbf{gnd}}\mathbf{= \ }`$**46.49 mm**
 
 - $`\mathbf{L}_{\mathbf{g}}\mathbf{=}`$ **43.29 mm**
 
-**Software implementation: [utils.py – ground plane dimensions()](https://github.com/mateus1959/Electrical-Engineering/blob/3cef6153932bb99d204c1d716960c980d8f92211/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L247-L289)**
+**Software implementation: [utils.py – ground_plane_dimensions()](https://github.com/mateus1959/Electrical-Engineering/blob/3cef6153932bb99d204c1d716960c980d8f92211/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L247-L289)**
 
 # 4. Electromagnetic Simulation
 
