@@ -41,9 +41,9 @@ This antenna is basically made up of a rectangular metal (copper) patch which ha
 
 # 3 Analytical Design
 
-I choose a FR-4 substrate.
+I select JLCPCB as the intended PCB manufacturer. According to its published manufacturing specifications, its standard two-layer FR-4 PCB has a nominal relative permittivity of 4.5. This value is adopted for the preliminary analytical design and electromagnetic simulation, pending confirmation of the specific laminate's dielectric properties.
 
-**Design inputs:** $`f_{0} = 2.45`$ GHz (target operating frequency); $`\varepsilon_{r} = 4.4`$ (substrate relative permittivity); $`h = 1.6`$ mm (substrate thickness); $`Z_{0} = 50`$ Ω (feed line characteristic impedance).
+**Design inputs:** $`f_{0} = 2.45`$ GHz (target operating frequency); $`\varepsilon_{r} = 4.5`$ (substrate relative permittivity); $`h = 1.6`$ mm (substrate thickness); $`Z_{0} = 50`$ Ω (feed line characteristic impedance).
 
 I select a characteristic impedance of 50 Ω for the microstrip feed line because it is the standard reference impedance used in most RF communication systems and measurement equipment, including vector network analyzers (VNAs).
 
@@ -64,7 +64,7 @@ Where:
 - $`f_{0}`$: Target operating frequency of the antenna (Hz).
 - $`\varepsilon_{r}`$: Relative permittivity of the substrate (dimensionless).
 
-**Calculated result:** 37.23 mm.
+**Calculated result:** 36.89 mm.
 
 **Software implementation:** [utils.py — initial_patch_width()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L14-L17)
 
@@ -101,7 +101,7 @@ Where:
 - $`h`$: Substrate thickness (m).
 - $`W`$: Initial patch width (m).
 
-**Calculated result:** 4.08 (dimensionless).
+**Calculated result:** 4.17 (dimensionless).
 
 **Software implementation:** [utils.py — epsilon_effective()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L19-L23)
 
@@ -132,7 +132,7 @@ Where:
 - $`W`$: Initial patch width (m).
 - $`h`$: Substrate thickness (m).
 
-**Calculated result:** Effective length: 30.29 mm; extension per edge: 0.74 mm; physical length: 28.81 mm.
+**Calculated result:** Effective length: 29.96 mm; extension per edge: 0.74 mm; physical length: 28.49 mm.
 
 **Software implementation:** [utils.py — physical_patch_length()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L25-L41)
 
@@ -159,7 +159,7 @@ Where:
 
 The coefficient 60 has units of ohms. Valid for $`W_{\mathrm{feed}}/h < 2`$. The calculated ratio is 1.912.
 
-**Calculated result:** 3.06 mm.
+**Calculated result:** 3.01 mm.
 
 **Software implementation:** [utils.py — microstrip_feed_width()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L43-L52)
 
@@ -201,7 +201,7 @@ Where:
 
 At $`\theta = \pi/2`$, the sine-to-cosine quotient has a removable singularity; the code substitutes its limiting value $`a`$. The conductance normalization uses the coefficient 120 Ω.
 
-**Calculated result:** $`G_{1}`$ = 0.9693 mS; $`G_{12}`$ = 0.5862 mS; $`R_{\mathrm{edge}}`$ = 321.44 Ω.
+**Calculated result:** $`G_{1}`$ = mS; $`G_{12}`$ = mS; $`R_{\mathrm{edge}}`$ = 325.47 Ω.
 
 **Software implementation:** [utils.py — patch_edge_resistance()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L54-L84)
 
@@ -222,7 +222,7 @@ Where:
 
 The function requires $`0 < Z_{0} \leq R_{\mathrm{edge}}`$ and uses the principal inverse cosine.
 
-**Calculated result:** 10.69 mm.
+**Calculated result:** 10.59 mm.
 
 **Software implementation:** [utils.py — inset_feed_depth()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L86-L93)
 
@@ -244,7 +244,7 @@ Where
 
 - $`W_{f}`$: Microstrip feed line width (m)
 
-**Calculated result:** **4.06 mm**
+**Calculated result:** **4.01 mm**
 
 **Software implementation: [utils.py — total_notch_width()](https://github.com/mateus1959/Electrical-Engineering/blob/54a3bf25dcc394698757c0ae2557e4a0a2a6c163/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py?utm_source=chatgpt.com#L209-L226)**
 
@@ -262,7 +262,7 @@ Where:
 
 - $`L_{external}`$: Feed line length extending from the radiating edge of the patch to the PCB edge (m).
 
-**Calculated result: 20.69 mm**
+**Calculated result: 20.59 mm**
 
 **Software implementation: [utils.py - total_feed_length()](https://github.com/mateus1959/Electrical-Engineering/blob/9b2db98c11de7c6e0739e51b57b25abc36704db5/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L228-L245)**
 
@@ -300,9 +300,9 @@ Where:
 
 - $`\mathbf{m = \ }`$**4.80mm**
 
-- $`\mathbf{W}_{\mathbf{gnd}}\mathbf{= \ }`$**46.83 mm**
+- $`\mathbf{W}_{\mathbf{gnd}}\mathbf{= \ }`$**46.49 mm**
 
-- $`\mathbf{L}_{\mathbf{g}}\mathbf{=}`$ **43.61 mm**
+- $`\mathbf{L}_{\mathbf{g}}\mathbf{=}`$ **43.29 mm**
 
 **Software implementation: [utils.py – ground plane dimensions()](https://github.com/mateus1959/Electrical-Engineering/blob/3cef6153932bb99d204c1d716960c980d8f92211/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L247-L289)**
 
