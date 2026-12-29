@@ -264,6 +264,20 @@ Where:
 
 **Software implementation: [utils.py - total_feed_length()](https://github.com/mateus1959/Electrical-Engineering/blob/9b2db98c11de7c6e0739e51b57b25abc36704db5/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L228-L245)**
 
+For the ground plane dimensions I use an initial margin of three substrate thicknesses around the non-feed edges:
+
+``` math
+m = 3*h
+```
+
+Where:
+
+- $`m`$: ground plane margin dimensions around the non-feed edges
+
+**Calculated result: 4.80 mm**
+
+**Software implementation: [utils.py – ground plane margin](https://github.com/mateus1959/Electrical-Engineering/blob/bb1536a4a8d00e616f79b13571b9a93f0a3c16f5/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L247-L268)**
+
 # 4. Electromagnetic Simulation
 
 # 5. Fabrication
