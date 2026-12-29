@@ -115,7 +115,7 @@ def microstrip_feed_width(z0: float, er: float, h: float) -> float:
 
     return h * (8 * math.exp(a)) / (math.exp(2 * a) - 2)
 
-def patch_edge_resistance(f0: float, w: float, l: float) -> float:
+def patch_edge_resistance(f0: float, w: float, l: float) -> tuple[float, float, float]:
     """Calculate the resonant input resistance at the
     radiating edge of the patch in ohms.
 
@@ -129,9 +129,9 @@ def patch_edge_resistance(f0: float, w: float, l: float) -> float:
             separation between its two radiating slots, in meters (m).
 
     Returns:
-        float: Estimated resonant input resistance at the radiating edge,
-            in ohms (Ω), including individual and mutual radiation
-            conductance of the two slots.
+        tuple: Estimated resonant edge input resistance (Ω),
+            individual-slot radiation conductance (S), and
+            mutual radiation conductance (S), respectively.
     """
 
     lambda_0 = free_space_wavelength(f0)
@@ -177,9 +177,9 @@ def patch_edge_resistance(f0: float, w: float, l: float) -> float:
         """
         return integrand(theta) * scipy.special.j0(k0 * l * math.sin(theta))
 
-    g12 = scipy.integrate.quad(mutual_integrand, 0, math.pi)[0] / (120 * math.pi**2)
+    r_edge = 1 / (2 * (g1 + g12))
 
-    return 1 / (2 * (g1 + g12))
+    return r_edge, g1, g12
 
 def inset_feed_depth(l: float, r_edge: float, z0: float) -> float:
     """Calculate the inset feed depth in meters required
