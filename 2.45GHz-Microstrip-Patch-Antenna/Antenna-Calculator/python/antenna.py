@@ -20,7 +20,8 @@ def main():
     y0 = utils.inset_feed_depth(l, r_edge, z0)
     w_notch = utils.total_notch_width(g, w_feed)
     l_feed = utils.total_feed_length(l_external, y0)
-    margin = utils.ground_plane_margin(h, h_factor)
+    margin, w_g, l_g = utils.ground_plane_dimensions(h, h_factor, w, l, l_external)
+    
 
     # Results
     print(f"Free-space wavelength: {lambda_0 * 1000:.2f} mm")
@@ -35,6 +36,8 @@ def main():
     print(f"Total notch width: {w_notch * 1000:.2f} mm")
     print(f"Total feed line length: {l_feed * 1000:.2f} mm")
     print(f"Ground plane margin: {margin * 1000:.2f} mm")
+    print(f"Ground plane width: {w_g * 1000:.2f} mm")
+    print(f"Ground plane length: {l_g * 1000:.2f} mm")
 
 
 if __name__ == "__main__":
