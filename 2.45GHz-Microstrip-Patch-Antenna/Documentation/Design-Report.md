@@ -248,6 +248,8 @@ Where
 
 **Software implementation: [utils.py — total_notch_width()](https://github.com/mateus1959/Electrical-Engineering/blob/54a3bf25dcc394698757c0ae2557e4a0a2a6c163/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py?utm_source=chatgpt.com#L209-L226)**
 
+## 3.h Microstrip feed line length 
+
 The total microstrip feed line length will be the inset depth added to the external feed line length. The external feed line length is the length of the microstrip feed line extending beyond the patch, quantity which I arbitrarily set to 10 mm initially. But it is passive of future change after simulation.
 
 ``` math
@@ -263,6 +265,8 @@ Where:
 **Calculated result:** 20.69 mm
 
 **Software implementation: [utils.py - total_feed_length()](https://github.com/mateus1959/Electrical-Engineering/blob/9b2db98c11de7c6e0739e51b57b25abc36704db5/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L228-L245)**
+
+## 3.i Ground plane
 
 For the ground plane dimensions I use an initial margin of three substrate thicknesses around the non-feed edges:
 
