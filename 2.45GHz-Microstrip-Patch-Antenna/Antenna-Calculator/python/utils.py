@@ -245,20 +245,24 @@ def total_feed_length(l_external: float, y0: float) -> float:
     return l_external + y0
 
 def ground_plane_margin(h: float, factor: float) -> float:
-    """Calculate the ground plane margin dimension around the non-feed edges
-    
-    Args:
-        h (float): substrate thickness (m)
-        factor (float): scaling factor to multiply into the substrate thickness
+    """Calculate the ground plane margin around the non-feed
+    edges of the radiating patch.
 
-    Returns: 
-        float: ground plane margin (m).
-    
+    Args:
+        h (float): Dielectric substrate thickness between the
+            radiating patch and the ground plane (m).
+        factor (float): Dimensionless scaling factor applied
+            to the substrate thickness.
+
+    Returns:
+        float: Ground plane margin measured outward from the
+            corresponding patch edge (m).
+
     Raises:
-        ValueError: If input is nonpositive.
+        ValueError: If either input is nonpositive.
     """
 
-    if h < 0:
-        raise ValueError("Substrate thickness must be nonnegative")
-    
+    if h <= 0 or factor <= 0:
+        raise ValueError("Substrate thickness and scaling factor must be positive.")
+
     return factor * h
