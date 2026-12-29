@@ -244,7 +244,7 @@ def total_feed_length(l_external: float, y0: float) -> float:
 
     return l_external + y0
 
-def ground_plane_margin(h: float, factor: float, w: float, l: float, l_external: float) -> float:
+def ground_plane_dimensions(h: float, factor: float, w: float, l: float, l_external: float) -> float:
     """Calculate the ground plane dimensions.
 
     Args:
