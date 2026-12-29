@@ -308,7 +308,9 @@ Where:
 
 # 4. Electromagnetic Simulation
 
-I perform the first simulation with Keysight ADS Momentum. I create a layout named “Patch_Antenna_2p45GHz_lib” because my antenna is of microstrip patch type, and its center frequency is 2.45GHz. The technology for library I choose is “Create PCB Technology”. I choose the following settings:
+I perform the first simulation with Keysight ADS Momentum. I create a layout named “Inset_Fed_Patch_Baseline” because my antenna is inset fed and of type patch. Baseline means this is a layout based on the analytical results, different from the optimized layout. The optimized layout is obtained after the EM simulation.
+
+The technology for library I choose is “Create PCB Technology”. I choose the following settings:
 
 <img src="images/media/image1.png" style="width:3.24267in;height:2.80377in" /><img src="images/media/image2.png" style="width:6.49405in;height:2.32042in" /><img src="images/media/image3.png" style="width:5.27449in;height:2.82738in" /><img src="images/media/image4.png" style="width:4.56904in;height:3.77401in" />
 
