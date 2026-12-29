@@ -3,7 +3,7 @@ import utils
 def main():
     # Design specifications
     f0 = 2.45e9         # Center frequency (Hz)
-    er = 4.4            # Relative permittivity of substrate
+    er = 4.5            # Relative permittivity of substrate
     h = 1.6e-3          # Substrate thickness (m)
     z0 = 50             # Characteristic impedance
     g = 0.0005          # Inset gap (m)
