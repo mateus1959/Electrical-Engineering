@@ -2,10 +2,12 @@ import utils
 
 def main():
     # Design specifications
-    f0 = 2.45e9  # Center frequency (Hz)
-    er = 4.4     # Relative permittivity of substrate
-    h = 1.6e-3  # Substrate thickness (m)
-    z0 = 50     # Characteristic impedance
+    f0 = 2.45e9         # Center frequency (Hz)
+    er = 4.4            # Relative permittivity of substrate
+    h = 1.6e-3          # Substrate thickness (m)
+    z0 = 50             # Characteristic impedance
+    g = 0.0005          # Inset gap (m)
+    l_external = 10e-3  # External feed line length (m)
 
     # Calculations
     w = utils.initial_patch_width(f0, er)
@@ -15,6 +17,8 @@ def main():
     w_feed = utils.microstrip_feed_width(z0, er, h)
     r_edge = utils.patch_edge_resistance(f0, w, l)
     y0 = utils.inset_feed_depth(l, r_edge, z0)
+    w_notch = utils.total_notch_width(g, w_feed)
+    l_feed = utils.total_feed_length(l_external, y0)
 
     # Results
     print(f"Free-space wavelength: {lambda_0 * 1000:.2f} mm")
@@ -26,6 +30,8 @@ def main():
     print(f"Feed line width: {w_feed * 1000:.2f} mm")
     print(f"Edge input resistance: {r_edge:.2f} Ω")
     print(f"Inset feed depth: {y0 * 1000:.2f} mm")
+    print(f"Total notch width: {w_notch * 1000:.2f} mm")
+    print(f"Total feed line length: {l_feed * 1000:.2f} mm")
 
 if __name__ == "__main__":
     main()
