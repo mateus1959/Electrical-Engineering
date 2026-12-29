@@ -1,0 +1,289 @@
+In this project I design, simulate, fabricate, and characterize a 2.45 GHz microstrip patch antenna using electromagnetic simulation, Altium Designer, and vector network analyzer measurements.
+
+# 1. Project Overview
+
+## Practical Applications
+
+Microstrip patch antennas are widely used in wireless communication systems because of their compact size, low weight, directional radiation characteristics, and ability to be integrated directly into PCBs.
+
+The proposed 2.45 GHz antenna could be used in Wi-Fi applications where a directional wireless link is desirable to improve signal strength toward a specific access point or device.
+
+Potential applications include integration with Wi-Fi transceivers, ESP32 development boards equipped with external antenna connectors, Bluetooth transceivers with compatible RF interfaces, and 2.4 GHz wireless telemetry systems.
+
+## Specifications
+
+| **Parameter**           | **Design Requirement**       |
+|-------------------------|------------------------------|
+| Antenna type            | Rectangular microstrip patch |
+| Center frequency        | 2.45 GHz                     |
+| Feed technique          | Inset microstrip feed        |
+| Input impedance         | 50 Ω                         |
+| PCB layers              | 2                            |
+| Substrate               | FR-4, tentatively            |
+| Connector               | SMA                          |
+| S11 at center frequency | \<= -10 dB                   |
+| Polarization            | Linear                       |
+| Radiation direction     | Broadside                    |
+
+# 2 Operating Principles
+
+This antenna is basically made up of a rectangular metal (copper) patch which has the property of being able to radiate electromagnetic waves.
+
+\- Why does a rectangular metal patch radiate electromagnetic waves?
+
+\- Why does the patch length determine its resonant frequency?
+
+\- What is the purpose of the dielectric substrate? The purpose of the dielectric substrate is to create a nonconducting space between the two conducting copper regions, namely the strip and the ground plane.
+
+\- Why does the antenna require a ground plane? The ground plane constitutes the negative pole of the antenna where the electric field lines end. There must be polarity of charge for the existence of the electric field between the microstrip patch and the ground plane.
+
+\- Why does moving the feed point help achieve a 50 Ω input impedance?
+
+# 3 Analytical Design
+
+I choose a FR-4 substrate.
+
+**Design inputs:** $`f_{0} = 2.45`$ GHz (target operating frequency); $`\varepsilon_{r} = 4.4`$ (substrate relative permittivity); $`h = 1.6`$ mm (substrate thickness); $`Z_{0} = 50`$ Ω (feed line characteristic impedance).
+
+I select a characteristic impedance of 50 Ω for the microstrip feed line because it is the standard reference impedance used in most RF communication systems and measurement equipment, including vector network analyzers (VNAs).
+
+Designing both the feed line and the antenna's input impedance to match this value minimizes signal reflections, improves power transfer, and ensures compatibility with standard 50 Ω RF equipment.<sup>1</sup>
+
+## 3.a Initial patch width
+
+The initial width of the rectangular microstrip patch antenna is estimated using:
+
+``` math
+W = \frac{c}{2f_{0}}\sqrt{\frac{2}{\varepsilon_{r} + 1}}
+```
+
+Where:
+
+- $`W`$: Initial patch width (m).
+- $`c`$: Speed of light in vacuum (299,792,458 m/s).
+- $`f_{0}`$: Target operating frequency of the antenna (Hz).
+- $`\varepsilon_{r}`$: Relative permittivity of the substrate (dimensionless).
+
+**Calculated result:** 37.23 mm.
+
+**Software implementation:** [utils.py — initial_patch_width()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L14-L17)
+
+## 3.b Free-space wavelength
+
+The free-space wavelength at the target operating frequency is calculated using:
+
+``` math
+\lambda_{0} = \frac{c}{f_{0}}
+```
+
+Where:
+
+- $`\lambda_{0}`$: Free-space wavelength (m).
+- $`c`$: Speed of light in vacuum (299,792,458 m/s).
+- $`f_{0}`$: Target operating frequency of the antenna (Hz).
+
+**Calculated result:** 122.36 mm.
+
+**Software implementation:** [utils.py — free_space_wavelength()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L10-L12)
+
+## 3.c Effective relative permittivity
+
+The effective relative permittivity accounts for electric fields in both the substrate and air:
+
+``` math
+\varepsilon_{\mathrm{eff}} = \frac{\varepsilon_{r} + 1}{2} + \frac{\varepsilon_{r} - 1}{2\sqrt{1 + 12h/W}}
+```
+
+Where:
+
+- $`\varepsilon_{\mathrm{eff}}`$: Effective relative permittivity (dimensionless).
+- $`\varepsilon_{r}`$: Relative permittivity of the substrate (dimensionless).
+- $`h`$: Substrate thickness (m).
+- $`W`$: Initial patch width (m).
+
+**Calculated result:** 4.08 (dimensionless).
+
+**Software implementation:** [utils.py — epsilon_effective()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L19-L23)
+
+## 3.d Physical patch length
+
+The effective resonant patch length is first calculated. The physical length is then obtained by subtracting the length extensions associated with fringing fields at both radiating edges:
+
+``` math
+L_{\mathrm{eff}} = \frac{c}{2f_{0}\sqrt{\varepsilon_{\mathrm{eff}}}}
+```
+
+``` math
+\Delta L = 0.412h\frac{\left( \varepsilon_{\mathrm{eff}} + 0.3 \right)(W/h + 0.264)}{\left( \varepsilon_{\mathrm{eff}} - 0.258 \right)(W/h + 0.8)}
+```
+
+``` math
+L = L_{\mathrm{eff}} - 2\Delta L
+```
+
+Where:
+
+- $`L`$: Physical patch length (m).
+- $`L_{\mathrm{eff}}`$: Effective resonant patch length, including fringing (m).
+- $`\Delta L`$: Equivalent length extension due to fringing at each radiating edge (m).
+- $`c`$: Speed of light in vacuum (299,792,458 m/s).
+- $`f_{0}`$: Target operating frequency of the antenna (Hz).
+- $`\varepsilon_{\mathrm{eff}}`$: Effective relative permittivity (dimensionless).
+- $`W`$: Initial patch width (m).
+- $`h`$: Substrate thickness (m).
+
+**Calculated result:** Effective length: 30.29 mm; extension per edge: 0.74 mm; physical length: 28.81 mm.
+
+**Software implementation:** [utils.py — physical_patch_length()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L25-L41)
+
+## 3.e Microstrip feed line width
+
+The feed line width required to obtain the specified characteristic impedance is estimated with the narrow-microstrip approximation:
+
+``` math
+A = \frac{Z_{0}}{60}\sqrt{\frac{\varepsilon_{r} + 1}{2}} + \frac{\varepsilon_{r} - 1}{\varepsilon_{r} + 1}\left( 0.23 + \frac{0.11}{\varepsilon_{r}} \right)
+```
+
+``` math
+W_{\mathrm{feed}} = h\frac{8e^{A}}{e^{2A} - 2}
+```
+
+Where:
+
+- $`W_{\mathrm{feed}}`$: Microstrip feed line width (m).
+- $`Z_{0}`$: Desired characteristic impedance of the feed line (Ω).
+- $`\varepsilon_{r}`$: Relative permittivity of the substrate (dimensionless).
+- $`h`$: Substrate thickness (m).
+- $`A`$: Dimensionless intermediate parameter used to calculate the width.
+- $`e`$: Base of the natural logarithm (dimensionless).
+
+The coefficient 60 has units of ohms. Valid for $`W_{\mathrm{feed}}/h < 2`$. The calculated ratio is 1.912.
+
+**Calculated result:** 3.06 mm.
+
+**Software implementation:** [utils.py — microstrip_feed_width()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L43-L52)
+
+## 3.f Patch edge input resistance
+
+The resonant input resistance at the radiating edge is estimated from the individual and mutual radiation conductances of the two equivalent radiating slots. The helper functions `integrand()` and `mutual_integrand``()` evaluate the expressions $`F`$ and $`F_{12}`$, respectively, for numerical integration.
+
+``` math
+k_{0} = \frac{2\pi}{\lambda_{0}},\quad a = \frac{k_{0}W}{2}
+```
+
+``` math
+F(\theta) = \left( \frac{\sin\left( a\cos\theta \right)}{\cos\theta} \right)^{2}\sin^{3}\theta
+```
+
+``` math
+F_{12}(\theta) = F(\theta)J_{0}\left( k_{0}L\sin\theta \right)
+```
+
+``` math
+G_{1} = \frac{1}{120\pi^{2}}\int_{0}^{\pi}F(\theta)\, d\theta,\quad G_{12} = \frac{1}{120\pi^{2}}\int_{0}^{\pi}F_{12}(\theta)\, d\theta
+```
+
+``` math
+R_{\mathrm{edge}} = \frac{1}{2\left( G_{1} + G_{12} \right)}
+```
+
+Where:
+
+- $`R_{\mathrm{edge}}`$: Resonant input resistance at the radiating edge (Ω).
+- $`G_{1}`$: Radiation conductance of an individual radiating slot (S).
+- $`G_{12}`$: Mutual radiation conductance between the two radiating slots (S).
+- $`k_{0}`$: Free-space wavenumber (rad/m); $`\lambda_{0}`$: Free-space wavelength (m), obtained from $`f_{0}`$, the target operating frequency (Hz).
+- $`W`$: Initial patch width (m); $`L`$: Physical patch length (m).
+- $`\theta`$: Angular integration variable (rad).
+- $`a`$: Dimensionless intermediate parameter.
+- $`F(\theta)`$: Individual-slot integrand (dimensionless); $`F_{12}(\theta)`$: Mutual-slot integrand (dimensionless).
+- $`J_{0}`$: Bessel function of the first kind, order zero (dimensionless);
+
+At $`\theta = \pi/2`$, the sine-to-cosine quotient has a removable singularity; the code substitutes its limiting value $`a`$. The conductance normalization uses the coefficient 120 Ω.
+
+**Calculated result:** $`G_{1}`$ = 0.9693 mS; $`G_{12}`$ = 0.5862 mS; $`R_{\mathrm{edge}}`$ = 321.44 Ω.
+
+**Software implementation:** [utils.py — patch_edge_resistance()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L54-L84)
+
+## 3.g Inset 
+
+The inset feed depth required to match the patch input resistance to the feed line impedance is estimated using the cosine-squared resistance model:
+
+``` math
+y_{0} = \frac{L}{\pi}\cos^{- 1}\sqrt{\frac{Z_{0}}{R_{\mathrm{edge}}}}
+```
+
+Where:
+
+- $`y_{0}`$: Inset feed depth measured inward from the radiating edge (m).
+- $`L`$: Physical patch length (m).
+- $`Z_{0}`$: Desired characteristic impedance of the feed line (Ω).
+- $`R_{\mathrm{edge}}`$: Resonant input resistance at the radiating edge (Ω).
+
+The function requires $`0 < Z_{0} \leq R_{\mathrm{edge}}`$ and uses the principal inverse cosine.
+
+**Calculated result:** 10.69 mm.
+
+**Software implementation:** [utils.py — inset_feed_depth()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L86-L93)
+
+The inset gap width I start with is arbitrarily set to 0.5 mm:
+
+``` math
+g = 0.5\ mm
+```
+
+The total inset notch width is therefore:
+
+``` math
+W_{notch} = W_{f} + 2g
+```
+
+Where
+
+- $`W_{notch}`$: Inset notch width (m).
+
+- $`W_{f}`$: Microstrip feed line width (m)
+
+**Calculated result:** 4.06 mm
+
+**Software implementation: [utils.py — total_notch_width()](https://github.com/mateus1959/Electrical-Engineering/blob/54a3bf25dcc394698757c0ae2557e4a0a2a6c163/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py?utm_source=chatgpt.com#L209-L226)**
+
+The total microstrip feed line length will be the inset depth added to the external feed line length. The external feed line length is the length of the microstrip feed line extending beyond the patch, quantity which I arbitrarily set to 10 mm initially. But it is passive of future change after simulation.
+
+``` math
+L_{feed} = y_{0} + L_{external}
+```
+
+Where:
+
+- $`y_{0}`$: inset depth (m).
+
+- $`L_{external}`$: Feed line length extending from the radiating edge of the patch to the PCB edge (m).
+
+**Calculated result:** 20.69 mm
+
+**Software implementation: [utils.py - total_feed_length()](https://github.com/mateus1959/Electrical-Engineering/blob/9b2db98c11de7c6e0739e51b57b25abc36704db5/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L228-L245)**
+
+# 4. Electromagnetic Simulation
+
+# 5. Fabrication
+
+- PCB layout
+
+- Manufacturing specifications
+
+# 6. Experimental Validation
+
+- Measurement equipment and configuration
+
+- Measured antenna performance
+
+# 7. Results and Discussion
+
+- Analytical, simulated and measured results comparison
+
+- Sources of discrepancies
+
+- Design limitations
+
+# 8. Conclusion
