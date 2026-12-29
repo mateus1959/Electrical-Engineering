@@ -177,6 +177,8 @@ def patch_edge_resistance(f0: float, w: float, l: float) -> tuple[float, float, 
         """
         return integrand(theta) * scipy.special.j0(k0 * l * math.sin(theta))
 
+    g12 = scipy.integrate.quad(mutual_integrand, 0, math.pi)[0] / (120 * math.pi**2)
+    
     r_edge = 1 / (2 * (g1 + g12))
 
     return r_edge, g1, g12
