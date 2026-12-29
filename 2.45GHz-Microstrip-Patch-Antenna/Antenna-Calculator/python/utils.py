@@ -224,3 +224,22 @@ def total_notch_width(g: float, w_feed: float) -> float:
         raise ValueError("Inset gap and feed line width must be positive.")
 
     return w_feed + 2 * g
+
+def total_feed_length(l_external: float, y0: float) -> float:
+    """Calculate the total length of the microstrip feed line.
+
+    Args:
+        l_external (float): Feed line length extending from the
+            radiating edge of the patch to the PCB edge (m).
+        y0 (float): Inset feed depth (m).
+
+    Returns:
+        float: Total microstrip feed line length (m).
+
+    Raises:
+        ValueError: If either input is negative.
+    """
+    if l_external < 0 or y0 < 0:
+        raise ValueError("Feed line dimensions must be nonnegative.")
+
+    return l_external + y0
