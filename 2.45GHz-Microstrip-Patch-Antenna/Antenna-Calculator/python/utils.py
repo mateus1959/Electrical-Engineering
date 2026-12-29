@@ -205,3 +205,22 @@ def inset_feed_depth(l: float, r_edge: float, z0: float) -> float:
         raise ValueError("Feed impedance must be positive and no greater than edge resistance.")
 
     return (l / math.pi) * math.acos(math.sqrt(z0 / r_edge))
+
+def total_notch_width(g: float, w_feed: float) -> float:
+    """Calculate the total width of the inset notch in the microstrip patch.
+
+    Args:
+        g (float): Inset gap separating each side of the feed line
+            from the surrounding patch (m).
+        w_feed (float): Microstrip feed line width (m).
+
+    Returns:
+        float: Total inset notch width (m).
+
+    Raises:
+        ValueError: If either input is nonpositive.
+    """
+    if g <= 0 or w_feed <= 0:
+        raise ValueError("Inset gap and feed line width must be positive.")
+
+    return w_feed + 2 * g
