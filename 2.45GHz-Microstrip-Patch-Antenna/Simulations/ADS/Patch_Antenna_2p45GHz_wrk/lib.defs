@@ -1,0 +1,4 @@
+INCLUDE $HPEESOF_DIR/oalibs/analog_rf.defs
+INCLUDE $HPEESOF_DIR/oalibs/dsp.defs
+DEFINE Patch_Antenna_2p45GHz_lib Patch_Antenna_2p45GHz_lib
+ASSIGN Patch_Antenna_2p45GHz_lib libMode shared

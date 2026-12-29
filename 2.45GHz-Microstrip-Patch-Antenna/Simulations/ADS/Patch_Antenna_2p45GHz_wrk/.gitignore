@@ -1,0 +1,13 @@
+# ADS temporary lock files
+*.cdslck
+
+# Navigator preferences
+navigator.opt
+
+# Generated simulation output
+/simulation/
+/data/*.ds
+
+# Temporary files and logs
+*.tmp
+*.log
