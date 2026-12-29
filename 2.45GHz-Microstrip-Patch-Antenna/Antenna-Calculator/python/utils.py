@@ -243,3 +243,22 @@ def total_feed_length(l_external: float, y0: float) -> float:
         raise ValueError("Feed line dimensions must be nonnegative.")
 
     return l_external + y0
+
+def ground_plane_margin(h: float, factor: float) -> float:
+    """Calculate the ground plane margin dimension around the non-feed edges
+    
+    Args:
+        h (float): substrate thickness (m)
+        factor (float): scaling factor to multiply into the substrate thickness
+
+    Returns: 
+        float: ground plane margin (m).
+    
+    Raises:
+        ValueError: If input is nonpositive.
+    """
+
+    if h < 0:
+        raise ValueError("Substrate thickness must be nonnegative")
+    
+    return factor * h
