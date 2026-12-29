@@ -23,20 +23,32 @@ def main():
     margin, w_g, l_g = utils.ground_plane_dimensions(h, h_factor, w, l, l_external)
 
     # Results
-    print(f"Free-space wavelength: {lambda_0 * 1000:.2f} mm")
-    print(f"Initial patch width: {w * 1000:.2f} mm")
-    print(f"Effective relative permittivity: {epsilon_eff:.2f}")
-    print(f"Effective patch length: {l_eff * 1000:.2f} mm")
-    print(f"Length extension per edge: {delta_l * 1000:.2f} mm")
-    print(f"Physical patch length: {l * 1000:.2f} mm")
-    print(f"Feed line width: {w_feed * 1000:.2f} mm")
-    print(f"Edge input resistance: {r_edge:.2f} Ω")
-    print(f"Inset feed depth: {y0 * 1000:.2f} mm")
-    print(f"Total notch width: {w_notch * 1000:.2f} mm")
-    print(f"Total feed line length: {l_feed * 1000:.2f} mm")
-    print(f"Ground plane margin: {margin * 1000:.2f} mm")
-    print(f"Ground plane width: {w_g * 1000:.2f} mm")
-    print(f"Ground plane length: {l_g * 1000:.2f} mm")
+    results = [
+        ("Free-space wavelength", lambda_0 * 1000, "mm"),
+        ("Initial patch width", w * 1000, "mm"),
+        ("Effective relative permittivity", epsilon_eff, "-"),
+        ("Effective patch length", l_eff * 1000, "mm"),
+        ("Length extension per edge", delta_l * 1000, "mm"),
+        ("Physical patch length", l * 1000, "mm"),
+        ("Feed line width", w_feed * 1000, "mm"),
+        ("Edge input resistance", r_edge, "Ω"),
+        ("Inset feed depth", y0 * 1000, "mm"),
+        ("Total notch width", w_notch * 1000, "mm"),
+        ("Total feed line length", l_feed * 1000, "mm"),
+        ("Ground plane margin", margin * 1000, "mm"),
+        ("Ground plane width", w_g * 1000, "mm"),
+        ("Ground plane length", l_g * 1000, "mm"),
+    ]
+
+    print("\nMICROSTRIP PATCH ANTENNA - ANALYTICAL RESULTS")
+    print("=" * 55)
+    print(f"{'Parameter':<35} {'Value':>10} {'Unit':<6}")
+    print("-" * 55)
+
+    for parameter, value, unit in results:
+        print(f"{parameter:<35} {value:>10.2f} {unit:<6}")
+
+    print("=" * 55)
 
 
 if __name__ == "__main__":
