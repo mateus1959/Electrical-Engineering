@@ -8,7 +8,7 @@ def main():
     z0 = 50             # Characteristic impedance
     g = 0.0005          # Inset gap (m)
     l_external = 10e-3  # External feed line length (m)
-    h_factor = 3        # Dimensionless scaling factor passed into ground_plane_margin
+    h_factor = 3  # Dimensionless ground plane margin scaling factor
 
     # Calculations
     w = utils.initial_patch_width(f0, er)
@@ -21,7 +21,6 @@ def main():
     w_notch = utils.total_notch_width(g, w_feed)
     l_feed = utils.total_feed_length(l_external, y0)
     margin, w_g, l_g = utils.ground_plane_dimensions(h, h_factor, w, l, l_external)
-    
 
     # Results
     print(f"Free-space wavelength: {lambda_0 * 1000:.2f} mm")
