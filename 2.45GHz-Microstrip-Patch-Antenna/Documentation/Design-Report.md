@@ -244,7 +244,7 @@ Where
 
 - $`W_{f}`$: Microstrip feed line width (m)
 
-**Calculated result:** 4.06 mm
+**Calculated result:** **4.06 mm**
 
 **Software implementation: [utils.py — total_notch_width()](https://github.com/mateus1959/Electrical-Engineering/blob/54a3bf25dcc394698757c0ae2557e4a0a2a6c163/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py?utm_source=chatgpt.com#L209-L226)**
 
@@ -262,7 +262,7 @@ Where:
 
 - $`L_{external}`$: Feed line length extending from the radiating edge of the patch to the PCB edge (m).
 
-**Calculated result:** 20.69 mm
+**Calculated result: 20.69 mm**
 
 **Software implementation: [utils.py - total_feed_length()](https://github.com/mateus1959/Electrical-Engineering/blob/9b2db98c11de7c6e0739e51b57b25abc36704db5/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L228-L245)**
 
@@ -274,13 +274,37 @@ For the ground plane dimensions I use an initial margin of three substrate thick
 m = 3*h
 ```
 
+``` math
+W_{gnd} = W + 2m
+```
+
+``` math
+L_{g} = L + L_{external} + m
+```
+
 Where:
 
-- $`m`$: ground plane margin dimensions around the non-feed edges
+- $`m`$: Ground plane margin dimensions around the non-feed edges.
 
-**Calculated result: 4.80 mm**
+- $`W_{gnd}`$: Ground plane width.
 
-**Software implementation: [utils.py – ground plane margin](https://github.com/mateus1959/Electrical-Engineering/blob/bb1536a4a8d00e616f79b13571b9a93f0a3c16f5/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L247-L268)**
+- $`W`$: Initial patch width (m).
+
+- $`L_{g}`$: Ground plane length (m).
+
+- $`L`$: Initial patch length (m).
+
+- $`L_{external}`$: Feed line length extending from the radiating edge of the patch to the PCB edge (m).
+
+**Calculated results:**
+
+- $`\mathbf{m = \ }`$**4.80mm**
+
+- $`\mathbf{W}_{\mathbf{gnd}}\mathbf{= \ }`$**46.83 mm**
+
+- $`\mathbf{L}_{\mathbf{g}}\mathbf{=}`$ **43.61 mm**
+
+**Software implementation: [utils.py – ground plane dimensions()](https://github.com/mateus1959/Electrical-Engineering/blob/3cef6153932bb99d204c1d716960c980d8f92211/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L247-L289)**
 
 # 4. Electromagnetic Simulation
 
