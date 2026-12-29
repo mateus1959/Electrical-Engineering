@@ -201,9 +201,9 @@ Where:
 
 At $`\theta = \pi/2`$, the sine-to-cosine quotient has a removable singularity; the code substitutes its limiting value $`a`$. The conductance normalization uses the coefficient 120 Ω.
 
-**Calculated result:** $`G_{1}`$ = mS; $`G_{12}`$ = mS; $`R_{\mathrm{edge}}`$ = 325.47 Ω.
+**Calculated result:** $`G_{1}`$ = 0.9527 mS; $`G_{12}`$ = 0.5836 mS; $`R_{\mathrm{edge}}`$ = 325.47 Ω.
 
-**Software implementation:** [utils.py — patch_edge_resistance()](https://github.com/mateus1959/Electrical-Engineering/blob/0921f7f8820ff9d4c5ae0fb34f2ccfd89858adfa/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L54-L84)
+**Software implementation:** [utils.py — patch_edge_resistance()](https://github.com/mateus1959/Electrical-Engineering/blob/afad13471232761731c3ef0d8a6e873daa10ae9b/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L118-L184)
 
 ## 3.g Inset Feed Geometry 
 
