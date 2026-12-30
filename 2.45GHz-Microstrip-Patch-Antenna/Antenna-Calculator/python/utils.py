@@ -290,3 +290,58 @@ def ground_plane_dimensions(h: float, factor: float, w: float,
 
     return margin, w_g, l_g
 
+def patch_polygon_coordinates(
+    w: float,
+    l: float,
+    w_feed: float,
+    w_notch: float,
+    y0: float,
+    l_external: float
+) -> list[tuple[float, float]]:
+    """Calculate the polygon vertices of an inset-fed microstrip
+    patch antenna, including its feed line.
+
+    Args:
+        w (float): Physical patch width (m).
+        l (float): Physical patch length (m).
+        w_feed (float): Microstrip feed line width (m).
+        w_notch (float): Total inset notch width (m).
+        y0 (float): Inset feed depth (m).
+        l_external (float): External feed line length (m).
+
+    Returns:
+        list[tuple[float, float]]: Ordered polygon vertices
+            expressed as (x, y) coordinate pairs in meters (m).
+
+    Raises:
+        ValueError: If the supplied geometry is invalid.
+
+    Note:
+        The origin is located at the midpoint of the fed
+        radiating edge, with the patch extending along +y.
+    """
+
+    if not 0 < w_feed < w_notch < w:
+        raise ValueError("Invalid patch or feed widths.")
+
+    if not 0 < y0 < l or l_external <= 0:
+        raise ValueError("Invalid feed or patch lengths.")
+
+    half_w = w / 2              # Half the physical path width
+    half_feed = w_feed / 2      # Half the feed line width
+    half_notch = w_notch / 2    # Half the inset notch width
+
+    return [
+        (-half_w,     0),
+        (-half_notch, 0),
+        (-half_notch, y0),
+        (-half_feed,  y0),
+        (-half_feed, -l_external),
+        ( half_feed, -l_external),
+        ( half_feed,  y0),
+        ( half_notch, y0),
+        ( half_notch, 0),
+        ( half_w,     0),
+        ( half_w,     l),
+        (-half_w,     l),
+    ]
