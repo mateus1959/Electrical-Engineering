@@ -43,16 +43,16 @@ def main():
         ("Ground plane length", l_g * 1000, "mm"),
     ]
 
-    print("\nMICROSTRIP PATCH ANTENNA - ANALYTICAL RESULTS")
-    print("=" * 55)
-    print(f"{'Parameter':<35} {'Value':>10} {'Unit':<6}")
-    print("-" * 55)
+    # print("\nMICROSTRIP PATCH ANTENNA - ANALYTICAL RESULTS")
+    # print("=" * 55)
+    # print(f"{'Parameter':<35} {'Value':>10} {'Unit':<6}")
+    # print("-" * 55)
 
-    for parameter, value, unit in results:
-        precision = 4 if unit == "mS" else 2
-        print(f"{parameter:<35} {value:>10.{precision}f} {unit:<6}")
+    # for parameter, value, unit in results:
+    #     precision = 4 if unit == "mS" else 2
+    #     print(f"{parameter:<35} {value:>10.{precision}f} {unit:<6}")
 
-    print("=" * 55)
+    # print("=" * 55)
 
     print("\nPATCH POLYGON COORDINATES")
     print("=" * 40)
@@ -63,6 +63,12 @@ def main():
         print(f"{i:<10} {x * 1000:>12.4f} {y * 1000:>12.4f}")
 
     print("=" * 40)
+
+    with open("patch_coordinates.txt", "w") as file:
+    for x, y in vertices:
+        file.write(f"{x * 1000:.4f}, {y * 1000:.4f}\n")
+
+    print("Polygon coordinates exported to patch_coordinates.txt")
 
 
 if __name__ == "__main__":
