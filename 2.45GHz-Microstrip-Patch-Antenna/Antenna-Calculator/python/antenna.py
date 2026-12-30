@@ -65,8 +65,8 @@ def main():
     print("=" * 40)
 
     with open("patch_coordinates.txt", "w") as file:
-    for x, y in vertices:
-        file.write(f"{x * 1000:.4f}, {y * 1000:.4f}\n")
+        for x, y in vertices:
+            file.write(f"{x * 1000:.4f}, {y * 1000:.4f}\n")
 
     print("Polygon coordinates exported to patch_coordinates.txt")
 
