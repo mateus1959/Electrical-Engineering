@@ -21,6 +21,7 @@ def main():
     w_notch = utils.total_notch_width(g, w_feed)
     l_feed = utils.total_feed_length(l_external, y0)
     margin, w_g, l_g = utils.ground_plane_dimensions(h, h_factor, w, l, l_external)
+    vertices = utils.patch_polygon_coordinates(w, l, w_feed, w_notch, y0, l_external)
 
     # Results
     results = [
@@ -52,6 +53,16 @@ def main():
         print(f"{parameter:<35} {value:>10.{precision}f} {unit:<6}")
 
     print("=" * 55)
+
+    print("\nPATCH POLYGON COORDINATES")
+    print("=" * 40)
+    print(f"{'Vertex':<10} {'X (mm)':>12} {'Y (mm)':>12}")
+    print("-" * 40)
+
+    for i, (x, y) in enumerate(vertices, start=1):
+        print(f"{i:<10} {x * 1000:>12.4f} {y * 1000:>12.4f}")
+
+    print("=" * 40)
 
 
 if __name__ == "__main__":
