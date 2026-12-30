@@ -23,6 +23,7 @@ def main():
     l_feed = utils.total_feed_length(l_external, y0)
     margin, w_g, l_g = utils.ground_plane_dimensions(h, h_factor, w, l, l_external)
     vertices = utils.patch_polygon_coordinates(w, l, w_feed, w_notch, y0, l_external)
+    vertices_g = utils.ground_polygon_coordinates(l_external, w_g, l_g)
 
     # Results
     results = [
@@ -55,13 +56,13 @@ def main():
 
     # print("=" * 55)
 
-    print("\nPATCH POLYGON COORDINATES")
-    print("=" * 40)
-    print(f"{'Vertex':<10} {'X (mm)':>12} {'Y (mm)':>12}")
-    print("-" * 40)
-    for i, (x, y) in enumerate(vertices, start=1):
-        print(f"{i:<10} {x * 1000:>12.4f} {y * 1000:>12.4f}")
-    print("=" * 40)
+    # print("\nPATCH POLYGON COORDINATES")
+    # print("=" * 40)
+    # print(f"{'Vertex':<10} {'X (mm)':>12} {'Y (mm)':>12}")
+    # print("-" * 40)
+    # for i, (x, y) in enumerate(vertices, start=1):
+    #     print(f"{i:<10} {x * 1000:>12.4f} {y * 1000:>12.4f}")
+    # print("=" * 40)
 
     output_dir = Path(__file__).resolve().parent.parent / "outputs"
     output_dir.mkdir(exist_ok=True)
@@ -69,6 +70,19 @@ def main():
         for x, y in vertices:
             file.write(f"{x * 1000:.4f}, {y * 1000:.4f}\n")
 
+    print("\nGROUND POLYGON COORDINATES")
+    print("=" * 40)
+    print(f"{'Vertex':<10} {'X (mm)':>12} {'Y (mm)':>12}")
+    print("-" * 40)
+    for i, (x, y) in enumerate(vertices_g, start=1):
+        print(f"{i:<10} {x * 1000:>12.4f} {y * 1000:>12.4f}")
+    print("=" * 40)
+
+    output_dir = Path(__file__).resolve().parent.parent / "outputs"
+    output_dir.mkdir(exist_ok=True)
+    with open(output_dir / "ground_coordinates.txt", "w") as file:
+        for x, y in vertices_g:
+            file.write(f"{x * 1000:.4f}, {y * 1000:.4f}\n")
 
 if __name__ == "__main__":
     main()
