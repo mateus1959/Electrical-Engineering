@@ -306,9 +306,11 @@ Where:
 
 **Software implementation: [utils.py – ground_plane_dimensions()](https://github.com/mateus1959/Electrical-Engineering/blob/3cef6153932bb99d204c1d716960c980d8f92211/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L247-L289)**
 
-# 4. Electromagnetic Simulation
+# 4. Baseline Antenna Layout
 
-I perform the first simulation with Keysight ADS Momentum. I create a layout named “Inset_Fed_Patch_Baseline” because my antenna is inset fed and of type patch. Baseline means this is a layout based on the analytical results, different from the optimized layout. The optimized layout is obtained after the EM simulation.
+Using Keysight ADS I create a layout named “Inset_Fed_Patch_Baseline” because my antenna is inset fed and of type patch. Baseline means this is a layout based on the analytical results, different from the optimized layout. The optimized layout is obtained after the EM simulation.
+
+## 4.a Substrate Stackup and Material Configuration
 
 The technology for library I choose is “Create PCB Technology”.
 
@@ -320,21 +322,35 @@ I choose the following settings:
 
 <img src="images/media/image4.png" style="width:3.24267in;height:2.80377in" />
 
-I draw a [rough sketch](https://github.com/mateus1959/Electrical-Engineering/blob/588eda09cb60eaa3bc2ce8537813f03d567fa7fb/2.45GHz-Microstrip-Patch-Antenna/Documentation/Hand-Drawings.pdf) on paper to calculate polygon coordinate entries (coordinates in milimeters). I create the physical antenna geometry in the Inset_Fed_Patch_Baseline layout using the analytical dimensions. I also implement [code](https://github.com/mateus1959/Electrical-Engineering/blob/94381f032660c820d5404c1d24c1aa9b4436e8ba/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L293-L347) to calculate polygon coordinate entries so I do not have to draw sketches manually again. The code generates the polygon vertices based on the analytical antenna dimensions. The output in exported automatically to a [text file](https://github.com/mateus1959/Electrical-Engineering/blob/0643dbf96b7dbb34fc0abfd3931e3fa0ef01a8db/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/outputs/patch_coordinates.txt).
+## 4.b Polygon Coordinate Generation
 
-# 5. Fabrication
+I draw a [rough sketch](https://github.com/mateus1959/Electrical-Engineering/blob/588eda09cb60eaa3bc2ce8537813f03d567fa7fb/2.45GHz-Microstrip-Patch-Antenna/Documentation/Hand-Drawings.pdf) on paper to calculate polygon coordinate entries (coordinates in milimeters). I also implement [code](https://github.com/mateus1959/Electrical-Engineering/blob/94381f032660c820d5404c1d24c1aa9b4436e8ba/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L293-L347) to calculate polygon coordinate entries so I do not have to draw sketches manually again. The code generates the polygon vertices based on the analytical antenna dimensions. The output in exported automatically to a [text file](https://github.com/mateus1959/Electrical-Engineering/blob/0643dbf96b7dbb34fc0abfd3931e3fa0ef01a8db/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/outputs/patch_coordinates.txt).
+
+## 4.c Top Copper Geometry
+
+I lay out the [top copper geometry](https://github.com/mateus1959/Electrical-Engineering/blob/601b2a065b19a6b7cf039b8eb06e90e8d5adf6e2/2.45GHz-Microstrip-Patch-Antenna/Documentation/images/layout/top-copper-geometry.png) using the polygon feature and the vertices text file.
+
+## 4.d Ground Plane Geometry
+
+## 4.e Layout Verification
+
+# 5. Electromagnetic Simulation
+
+I perform the first simulation with Keysight ADS Momentum.
+
+# 6. Fabrication
 
 - PCB layout
 
 - Manufacturing specifications
 
-# 6. Experimental Validation
+# 7. Experimental Validation
 
 - Measurement equipment and configuration
 
 - Measured antenna performance
 
-# 7. Results and Discussion
+# 8. Results and Discussion
 
 - Analytical, simulated and measured results comparison
 
@@ -342,4 +358,4 @@ I draw a [rough sketch](https://github.com/mateus1959/Electrical-Engineering/blo
 
 - Design limitations
 
-# 8. Conclusion
+# 9. Conclusion
