@@ -15,3 +15,14 @@ independent learning of Altium Designer, and initiative
 in developing a personal engineering project.
 
 [View publication](IEEE-USF-Chapter-Member-Spotlight.pdf)
+
+## Most Dedicated & Self-Driven Recognition
+
+- **Organization:** IEEE USF Student Chapter
+- **Team:** VEX Robotics Club
+- **Date:** Spring 2026
+
+Received recognition for dedication and initiative
+as a member of the IEEE VEX Robotics Club, contributing
+to the mechanical assembly and integration of two
+robots for USF's 2026 Engineering Expo.
