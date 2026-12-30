@@ -26,3 +26,6 @@ Received recognition for dedication and initiative
 as a member of the IEEE VEX Robotics Club, contributing
 to the mechanical assembly and integration of two
 robots for USF's 2026 Engineering Expo.
+
+*Award photo coming soon.*
+<!-- [View award certificate](2026-IEEE-Most-Dedicated-Self-Driven.jpg) -->
