@@ -297,7 +297,7 @@ def patch_polygon_coordinates(
     w_notch: float,
     y0: float,
     l_external: float
-) -> list[tuple[float, float]]:
+    ) -> list[tuple[float, float]]:
     """Calculate the polygon vertices of an inset-fed microstrip
     patch antenna, including its feed line.
 
@@ -344,4 +344,21 @@ def patch_polygon_coordinates(
         ( half_w,     0),
         ( half_w,     l),
         (-half_w,     l),
+    ]
+
+def ground_polygon_coordinates(l_external: float, w_g: float, l_g: float) -> list[tuple[float, float]]:
+    """Calculate the vertex coordinates of the microstrip patch antenna
+    Note:
+        The origin is located at the midpoint of the fed
+        radiating edge, with the patch extending along +y.
+    """
+
+    half_w_g = w_g / 2       # Half of ground plane width
+    top_y_g = -l_external + l_g  # Top y coordinate 
+
+    return [
+        (-half_w_g, -l_external),
+        (half_w_g,  -l_external),
+        (half_w_g,  top_y_g),
+        (-half_w_g, top_y_g),
     ]
