@@ -1,4 +1,5 @@
 import utils
+from pathlib import Path
 
 def main():
     # Design specifications
@@ -58,17 +59,15 @@ def main():
     print("=" * 40)
     print(f"{'Vertex':<10} {'X (mm)':>12} {'Y (mm)':>12}")
     print("-" * 40)
-
     for i, (x, y) in enumerate(vertices, start=1):
         print(f"{i:<10} {x * 1000:>12.4f} {y * 1000:>12.4f}")
-
     print("=" * 40)
 
-    with open("patch_coordinates.txt", "w") as file:
+    output_dir = Path(__file__).resolve().parent.parent / "outputs"
+    output_dir.mkdir(exist_ok=True)
+    with open(output_dir / "patch_coordinates.txt", "w") as file:
         for x, y in vertices:
             file.write(f"{x * 1000:.4f}, {y * 1000:.4f}\n")
-
-    print("Polygon coordinates exported to patch_coordinates.txt")
 
 
 if __name__ == "__main__":
