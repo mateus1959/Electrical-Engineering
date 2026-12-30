@@ -310,9 +310,17 @@ Where:
 
 I perform the first simulation with Keysight ADS Momentum. I create a layout named “Inset_Fed_Patch_Baseline” because my antenna is inset fed and of type patch. Baseline means this is a layout based on the analytical results, different from the optimized layout. The optimized layout is obtained after the EM simulation.
 
-The technology for library I choose is “Create PCB Technology”. I choose the following settings:
+The technology for library I choose is “Create PCB Technology”.
 
-<img src="images/media/image1.png" style="width:3.24267in;height:2.80377in" /><img src="images/media/image2.png" style="width:6.49405in;height:2.32042in" /><img src="images/media/image3.png" style="width:5.27449in;height:2.82738in" /><img src="images/media/image4.png" style="width:4.56904in;height:3.77401in" />
+I choose the following settings:
+
+<img src="images/media/image1.png" style="width:6.49405in;height:2.32042in" /><img src="images/media/image2.png" style="width:5.27449in;height:2.82738in" />
+
+<img src="images/media/image3.png" style="width:4.56904in;height:3.77401in" />
+
+<img src="images/media/image4.png" style="width:3.24267in;height:2.80377in" />
+
+I draw a [rough sketch](https://github.com/mateus1959/Electrical-Engineering/blob/588eda09cb60eaa3bc2ce8537813f03d567fa7fb/2.45GHz-Microstrip-Patch-Antenna/Documentation/Hand-Drawings.pdf) on paper to calculate polygon coordinate entries (coordinates in milimeters). I create the physical antenna geometry in the Inset_Fed_Patch_Baseline layout using the analytical dimensions. I also implement [code](https://github.com/mateus1959/Electrical-Engineering/blob/94381f032660c820d5404c1d24c1aa9b4436e8ba/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L293-L347) to calculate polygon coordinate entries so I do not have to draw sketches manually again. The code generates the polygon vertices based on the analytical antenna dimensions. The output in exported automatically to a [text file](https://github.com/mateus1959/Electrical-Engineering/blob/0643dbf96b7dbb34fc0abfd3931e3fa0ef01a8db/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/outputs/patch_coordinates.txt).
 
 # 5. Fabrication
 
