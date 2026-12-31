@@ -344,7 +344,7 @@ The material properties of the dielectric substrate:
 
 - Relative permeability: 1
 
-- Loss tangent: 0
+- Loss tangent: 0.02
 
 The dielectric loss tangent is set to 0.02 as an engineering approximation for conventional FR4. This value is subject to revision upon confirmation of the actual laminate specifications.
 
