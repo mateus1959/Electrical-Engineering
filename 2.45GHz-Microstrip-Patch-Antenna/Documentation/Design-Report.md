@@ -344,11 +344,17 @@ The material properties of the dielectric substrate:
 
 - Relative permeability: 1
 
-- Loss tangent: 0.02
+- Loss tangent: 0
 
 The dielectric loss tangent is set to 0.02 as an engineering approximation for conventional FR4. This value is subject to revision upon confirmation of the actual laminate specifications.
 
+## 4.f Excitation Port Configuration
+
+I define a single excitation port at the external end of the microstrip feed line, with its positive terminal connected to the top copper conductor and its negative terminal connected to the bottom ground plane. The port reference impedance is set to 50 Ω.
+
 # 5. Electromagnetic Simulation
+
+I configure the excitation port configuration.
 
 I perform the first simulation with Keysight ADS Momentum.
 
