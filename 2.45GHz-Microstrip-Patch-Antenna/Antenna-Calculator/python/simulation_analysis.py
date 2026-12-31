@@ -5,6 +5,8 @@ import skrf as rf # This line imports the scikit-rf library and assigns it the a
 import argparse
 
 def main():
+    target_frequency = 2.450e+09 # (Hz)
+
     parser = argparse.ArgumentParser(
         description="Analyze antenna simulation results."
     )
@@ -33,6 +35,16 @@ def main():
     print(f"Minimum S11 frequency: {frequencies[min_index] / 1e9:.4f} GHz")
     print(f"S11: {s11_db[min_index]:.3f} dB")
     print(f"Reflected power: {reflected_power_percentage(s11_db[min_index]):.2f}%")
+
+    # Display s11 at target operating frequency
+    target_freq = 2.45e9  # Target operating frequency (Hz)
+    target_index = np.argmin(np.abs(frequencies - target_freq))
+    if np.isclose(frequencies[target_index], target_freq, rtol=0, atol=1):
+        print(f"S11 at {target_freq / 1e9:.3f} GHz: {s11_db[target_index]:.3f} dB")
+    else:
+        print(f"Target frequency of {target_freq / 1e9:.3f} GHz was not sampled.")
+    
+
 
 
 if __name__ == "__main__":
