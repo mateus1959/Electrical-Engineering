@@ -344,7 +344,7 @@ The material properties of the dielectric substrate:
 
 - Relative permeability: 1
 
-- Loss tangent: 0.02
+- Loss tangent: 0
 
 The dielectric loss tangent is set to 0.02 as an engineering approximation for conventional FR4. This value is subject to revision upon confirmation of the actual laminate specifications.
 
@@ -363,6 +363,12 @@ I perform the initial electromagnetic simulation using Keysight ADS Momentium Mi
 I write a [script](https://github.com/mateus1959/Electrical-Engineering/blob/cf697941019535afc85aa3cb68e36918cb142582/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/simulation_analysis.py#L8-L35) was developed using the scikit-rf library to automate the processing of Touchstone (.s1p) files exported from Keysight ADS. The script accepts a file path as a command-line argument, extracts the frequency-dependent S₁₁ data and reference impedance, identifies the minimum sampled S₁₁ and its corresponding frequency, and calculates the percentage of incident power reflected at that frequency. Error handling was implemented for missing files. This approach enables consistent analysis across multiple simulation runs and establishes a foundation for future automated RF measurement analysis.
 
 ## 5.b Refined Frequency Sweep
+
+For the second simulation, I configure a linear frequency sweep from 2.2 GHz to 2.7 GHz with a frequency step of 5 MHz, resulting in 101 discrete simulation points.
+
+The minimum sampled S₁₁ is −10.713 dB at 2.475 GHz. At the target operating frequency of 2.45 GHz, S₁₁ is −8.248 dB, indicating that the baseline antenna does not yet satisfy the −10 dB design requirement.
+
+All simulation results are available [here](https://github.com/mateus1959/Electrical-Engineering/tree/401f43f92c8bcdeb9fc886668ce1025b3c85b5e3/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-02).
 
 ## 5.c Antenna Geometry Optimization
 
