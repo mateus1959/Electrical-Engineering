@@ -1,18 +1,22 @@
 from pathlib import Path
-
+from utils import reflected_power_percentage
 import numpy as np
 import skrf as rf
-
-from utils import reflected_power_percentage
-
+import argparse
 
 def main():
-    project_root = Path(__file__).resolve().parents[2]
-
-    file_path = (
-        project_root
-        / "Simulations/ADS/Results/Run-01/baseline_run01.s1p"
+    parser = argparse.ArgumentParser(
+        description="Analyze antenna simulation results."
     )
+
+    parser.add_argument(
+        "file_path",
+        type=Path,
+        help="Path to the Touchstone file."
+    )
+
+    args = parser.parse_args()
+    file_path = args.file_path
 
     network = rf.Network(str(file_path)) # Load the Touchstone file
 
