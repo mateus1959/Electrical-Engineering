@@ -1,0 +1,5 @@
+jobName=EmPpMsgs
+jobType=emprep
+designName=Patch_Antenna_2p45GHz_lib:Inset_Fed_Patch_Baseline:layout
+ruleFilePath=
+addInfo="EM preprocessor messages displayed as DRC errors"
