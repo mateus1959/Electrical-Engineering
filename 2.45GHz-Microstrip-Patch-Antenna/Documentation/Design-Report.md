@@ -326,15 +326,27 @@ I choose the following settings:
 
 I draw a [rough sketch](https://github.com/mateus1959/Electrical-Engineering/blob/588eda09cb60eaa3bc2ce8537813f03d567fa7fb/2.45GHz-Microstrip-Patch-Antenna/Documentation/Hand-Drawings.pdf) on paper to calculate polygon coordinate entries (coordinates in milimeters). I also implement [code](https://github.com/mateus1959/Electrical-Engineering/blob/94381f032660c820d5404c1d24c1aa9b4436e8ba/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L293-L347) to calculate polygon coordinate entries so I do not have to draw sketches manually again. The code generates the polygon vertices based on the analytical antenna dimensions. The output in exported automatically to a [text file](https://github.com/mateus1959/Electrical-Engineering/blob/0643dbf96b7dbb34fc0abfd3931e3fa0ef01a8db/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/outputs/patch_coordinates.txt).
 
-## 4.c Top Copper Geometry
+## 4.c Copper Conductor Geometry
 
 I lay out the [top copper geometry](https://github.com/mateus1959/Electrical-Engineering/blob/601b2a065b19a6b7cf039b8eb06e90e8d5adf6e2/2.45GHz-Microstrip-Patch-Antenna/Documentation/images/layout/top-copper-geometry.png) using the polygon feature and the vertices text file.
 
-## 4.d Ground Plane Geometry
-
 I lay out the ground plane. I get the coordinates using this [ground plane vertices function](https://github.com/mateus1959/Electrical-Engineering/blob/3b71b9b05e736f7c7464d69663c31dd5ec8b6f0a/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L349-L364). The function’s output is exported automatically to this [ground-coordinates.txt](https://github.com/mateus1959/Electrical-Engineering/blob/3b71b9b05e736f7c7464d69663c31dd5ec8b6f0a/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/outputs/ground_coordinates.txt).
 
-## 4.e Layout Verification
+The thickness of the conductor layers is 0.035 mm.
+
+## 4.e FR4 Core Substrate Configuration
+
+The material properties of the dielectric substrate:
+
+- Relateive permittivity: 4.5
+
+- Thickness: 1.6 mm
+
+- Relative permeability: 1
+
+- Loss tangent: 0
+
+The dielectric loss tangent is set to 0.02 as an engineering approximation for conventional FR4. This value is subject to revision upon confirmation of the actual laminate specifications.
 
 # 5. Electromagnetic Simulation
 
