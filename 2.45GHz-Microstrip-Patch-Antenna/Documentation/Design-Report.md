@@ -360,6 +360,8 @@ I perform the initial electromagnetic simulation using Keysight ADS Momentium Mi
 
 <img src="images/media/image5.png" style="width:5.0682in;height:2.96724in" />
 
+I write a [script](https://github.com/mateus1959/Electrical-Engineering/blob/cf697941019535afc85aa3cb68e36918cb142582/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/simulation_analysis.py#L8-L35) was developed using the scikit-rf library to automate the processing of Touchstone (.s1p) files exported from Keysight ADS. The script accepts a file path as a command-line argument, extracts the frequency-dependent S₁₁ data and reference impedance, identifies the minimum sampled S₁₁ and its corresponding frequency, and calculates the percentage of incident power reflected at that frequency. Error handling was implemented for missing files. This approach enables consistent analysis across multiple simulation runs and establishes a foundation for future automated RF measurement analysis.
+
 ## 5.b Refined Frequency Sweep
 
 ## 5.c Antenna Geometry Optimization
