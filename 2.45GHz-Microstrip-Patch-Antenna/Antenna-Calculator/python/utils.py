@@ -362,3 +362,17 @@ def ground_polygon_coordinates(l_external: float, w_g: float, l_g: float) -> lis
         (half_w_g,  top_y_g),
         (-half_w_g, top_y_g),
     ]
+
+def reflected_power_percentage(s11_db):
+    """
+    Calculate the percentage of incident power reflected
+    at the input port.
+
+    Parameters:
+        s11_db (float): S11 magnitude in decibels (dB).
+
+    Returns:
+        float: Percentage of incident power reflected.
+    """
+
+    return 100 * 10 ** (s11_db / 10)
