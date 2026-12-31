@@ -344,7 +344,7 @@ The material properties of the dielectric substrate:
 
 - Relative permeability: 1
 
-- Loss tangent: 0.02
+- Loss tangent: 0
 
 The dielectric loss tangent is set to 0.02 as an engineering approximation for conventional FR4. This value is subject to revision upon confirmation of the actual laminate specifications.
 
@@ -356,7 +356,7 @@ I define a single excitation port at the external end of the microstrip feed lin
 
 ## 5.a Initial Baseline Simulation
 
-I perform the initial electromagnetic simulation using Keysight ADS Momentium Microwave to evaluate the **frequency response** of the analytically designed antenna. I configure an adaptive frequency sweep from 2 GHz to 3 GHz with a maximum of 50 simulation points. The lowest sampled S<sub>11</sub> magnitude is -7.389 dB at 2.50 GHz. However, only seven discrete frequency points are evaluated. A finer frequency sweep is therefore required to accurately characterize the response near the target operating frequency of 2.45 GHz before proceeding with geometry optimization.
+I perform the initial electromagnetic simulation using Keysight ADS Momentium Microwave to evaluate the **frequency response** of the analytically designed antenna. I configure an adaptive frequency sweep from 2 GHz to 3 GHz with a maximum of 50 simulation points. The lowest sampled S<sub>11</sub> magnitude is -7.389 dB at 2.50 GHz. However, only seven discrete frequency points are evaluated. A finer frequency sweep is therefore required to accurately characterize the response near the target operating frequency of 2.45 GHz before proceeding with geometry optimization. Find all the records [here](https://github.com/mateus1959/Electrical-Engineering/tree/74859dc49bfab099f7a082746bce9a4ee0298c70/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-01).
 
 <img src="images/media/image5.png" style="width:5.0682in;height:2.96724in" />
 
