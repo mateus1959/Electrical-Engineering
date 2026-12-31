@@ -354,9 +354,17 @@ I define a single excitation port at the external end of the microstrip feed lin
 
 # 5. Electromagnetic Simulation
 
-I configure the excitation port configuration.
+## 5.a Initial Baseline Simulation
 
-I perform the first simulation with Keysight ADS Momentum.
+I perform the initial electromagnetic simulation using Keysight ADS Momentium Microwave to evaluate the **frequency response** of the analytically designed antenna. I configure an adaptive frequency sweep from 2 GHz to 3 GHz with a maximum of 50 simulation points. The lowest sampled S<sub>11</sub> magnitude is -7.389 dB at 2.50 GHz. However, only seven discrete frequency points are evaluated. A finer frequency sweep is therefore required to accurately characterize the response near the target operating frequency of 2.45 GHz before proceeding with geometry optimization.
+
+<img src="images/media/image5.png" style="width:5.0682in;height:2.96724in" />
+
+## 5.b Refined Frequency Sweep
+
+## 5.c Antenna Geometry Optimization
+
+## 5.d Final Simulation Results
 
 # 6. Fabrication
 
