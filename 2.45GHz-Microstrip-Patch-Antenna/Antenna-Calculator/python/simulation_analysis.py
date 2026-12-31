@@ -18,7 +18,10 @@ def main():
     args = parser.parse_args()
     file_path = args.file_path
 
-    network = rf.Network(str(file_path)) # Load the Touchstone file
+    try:
+        network = rf.Network(str(file_path))
+    except FileNotFoundError:
+        parser.error(f"Touchstone file not found: {file_path}")
 
     frequencies = network.f # Simulated frequencies in Hz
     s11_db = network.s_db[:, 0, 0] # Extract S11 in decibels at every frequency
