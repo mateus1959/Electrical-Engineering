@@ -1,0 +1,15 @@
+! Created Thu Dec 31 15:15:58 2026
+! List of port names and net name(s): example Port n = <port_name> <net_name1> <net_name2> ...
+! Port 1 = P1 P1 P1 
+# hz S ma R 50
+! Port[1] 
+! 1 Port Network Data from discreteData block
+! freq  magS11  angS11  
+!     
+2e+09       0.949009523        -7.66258412
+2.16666667e+09       0.922070312         -28.187611
+2.33333333e+09       0.810048894        -55.1750457
+2.5e+09       0.427102799        -21.0363893
+2.66666667e+09       0.871383617        -50.3321424
+2.83333333e+09       0.914837493        -73.5805223
+3e+09       0.920188934        -93.1013835

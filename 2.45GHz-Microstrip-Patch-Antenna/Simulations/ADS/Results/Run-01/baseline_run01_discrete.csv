@@ -1,0 +1,39 @@
+"freq
+References : ['S(1,1)','real(S(1,1))','imag(S(1,1))','dB(S(1,1))','phase(S(1,1))']
+Dependency : [freq]
+Num. Points : [7]
+Matrix Size : scalar
+Type : Real","S(1,1)
+References : []
+Dependency : [freq]
+Num. Points : [7]
+Matrix Size : scalar
+Type : Complex
+Complex Format : Mag/Deg","real(S(1,1))
+References : []
+Dependency : [freq]
+Num. Points : [7]
+Matrix Size : scalar
+Type : Real","imag(S(1,1))
+References : []
+Dependency : [freq]
+Num. Points : [7]
+Matrix Size : scalar
+Type : Real","dB(S(1,1))
+References : []
+Dependency : [freq]
+Num. Points : [7]
+Matrix Size : scalar
+Type : Real","phase(S(1,1))
+References : []
+Dependency : [freq]
+Num. Points : [7]
+Matrix Size : scalar
+Type : Real"
+2.000 GHz,0.949 / -7.663,0.941,-0.127,-0.455,-7.663
+2.167 GHz,0.922 / -28.188,0.813,-0.436,-0.705,-28.188
+2.333 GHz,0.810 / -55.175,0.463,-0.665,-1.830,-55.175
+2.500 GHz,0.427 / -21.036,0.399,-0.153,-7.389,-21.036
+2.667 GHz,0.871 / -50.332,0.556,-0.671,-1.196,-50.332
+2.833 GHz,0.915 / -73.581,0.259,-0.878,-0.773,-73.581
+3.000 GHz,0.920 / -93.101,-0.050,-0.919,-0.722,-93.101
