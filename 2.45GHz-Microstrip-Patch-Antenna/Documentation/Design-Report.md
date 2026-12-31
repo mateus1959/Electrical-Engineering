@@ -332,6 +332,8 @@ I lay out the [top copper geometry](https://github.com/mateus1959/Electrical-Eng
 
 ## 4.d Ground Plane Geometry
 
+I lay out the ground plane. I get the coordinates using this [ground plane vertices function](https://github.com/mateus1959/Electrical-Engineering/blob/3b71b9b05e736f7c7464d69663c31dd5ec8b6f0a/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/python/utils.py#L349-L364). The function’s output is exported automatically to this [ground-coordinates.txt](https://github.com/mateus1959/Electrical-Engineering/blob/3b71b9b05e736f7c7464d69663c31dd5ec8b6f0a/2.45GHz-Microstrip-Patch-Antenna/Antenna-Calculator/outputs/ground_coordinates.txt).
+
 ## 4.e Layout Verification
 
 # 5. Electromagnetic Simulation
