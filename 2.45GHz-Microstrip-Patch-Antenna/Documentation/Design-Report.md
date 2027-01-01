@@ -344,7 +344,7 @@ The material properties of the dielectric substrate:
 
 - Relative permeability: 1
 
-- Loss tangent: 0
+- Loss tangent: 0.02
 
 The dielectric loss tangent is set to 0.02 as an engineering approximation for conventional FR4. This value is subject to revision upon confirmation of the actual laminate specifications.
 
@@ -364,11 +364,25 @@ I write a [script](https://github.com/mateus1959/Electrical-Engineering/blob/cf6
 
 ## 5.b Refined Frequency Sweep
 
-For the second simulation, I configure a linear frequency sweep from 2.2 GHz to 2.7 GHz with a frequency step of 5 MHz, resulting in 101 discrete simulation points.
+For the second simulation, I configure a linear frequency sweep from 2.2 GHz to 2.7 GHz with a frequency step of 5 MHz, resulting in 101 discrete simulation points. The minimum sampled S₁₁ is −10.713 dB at 2.475 GHz. At the target operating frequency of 2.45 GHz, S₁₁ is −8.248 dB, indicating that the baseline antenna does not yet satisfy the −10 dB design requirement. All simulation results are available [here](https://github.com/mateus1959/Electrical-Engineering/tree/401f43f92c8bcdeb9fc886668ce1025b3c85b5e3/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-02).
 
-The minimum sampled S₁₁ is −10.713 dB at 2.475 GHz. At the target operating frequency of 2.45 GHz, S₁₁ is −8.248 dB, indicating that the baseline antenna does not yet satisfy the −10 dB design requirement.
+Before optimizing antenna geometry I plot the real and imaginary components of the antenna’s input impedance in ADS:
 
-All simulation results are available [here](https://github.com/mateus1959/Electrical-Engineering/tree/401f43f92c8bcdeb9fc886668ce1025b3c85b5e3/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-02).
+<img src="images/media/image6.png" style="width:7.5in;height:3.25in" />
+
+The resonance frequency is that where the input reactance is equal to zero. I was not satisfied with this plot because the input reactance is never equal to zero. So I investigated the EM setup and found a few possible issues:
+
+1.  The port’s feed type was set to auto
+
+2.  The reference offset was set to N/A
+
+For strip conductors such as my microstrip feed line, ADS Momentum typically resolves **Auto** to **Direct** excitation rather than TML calibration. I want TML calibration because TML calibration is specifically intended to model excitation through a transmission line and remove certain unwanted port discontinuity effects. So I change those by setting:
+
+1.  Port feed type to TML
+
+2.  Reference offset to 0
+
+I do not modify any other parameters. My idea is to isolate the effect of TML calibration and determine whether the previously observed capacitive reactance was influenced by the excitation method. I run simulation 3, all results are available [here](https://github.com/mateus1959/Electrical-Engineering/tree/61fb469c08e326cea04cc8bd4fcbb0f548d74ebb/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-03). But when running simulation 3 I get …
 
 ## 5.c Antenna Geometry Optimization
 
