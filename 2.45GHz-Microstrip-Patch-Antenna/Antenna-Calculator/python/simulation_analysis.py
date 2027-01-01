@@ -1,5 +1,5 @@
 from pathlib import Path
-from utils import reflected_power_percentage
+from utils import reflected_power_percentage, vswr 
 import numpy as np
 import skrf as rf # This line imports the scikit-rf library and assigns it the alias rf
 import argparse
@@ -29,22 +29,21 @@ def main():
     s11_db = network.s_db[:, 0, 0] # Extract S11 in decibels at every frequency
 
     min_index = np.argmin(s11_db) # Find the index of the minimum sampled S11
+    target_freq = 2.45e9  # Target operating frequency (Hz)
+    target_index = np.argmin(np.abs(frequencies - target_freq)) # Index of target frequency
 
     print(f"Number of frequency points: {len(frequencies)}")
     print(f"Reference impedance: {network.z0[0, 0].real:.2f} Ω")
-    print(f"Minimum S11 frequency: {frequencies[min_index] / 1e9:.4f} GHz")
-    print(f"S11: {s11_db[min_index]:.3f} dB")
-    print(f"Reflected power: {reflected_power_percentage(s11_db[min_index]):.2f}%")
-
-    # Display s11 at target operating frequency
-    target_freq = 2.45e9  # Target operating frequency (Hz)
-    target_index = np.argmin(np.abs(frequencies - target_freq))
+    print(f"Frequency of Minimum S11: {frequencies[min_index] / 1e9:.4f} GHz")
+    print(f"Minimum S11: {s11_db[min_index]:.3f} dB")
+    print(f"Reflected power at {target_freq / 1e9:.3f} GHz: {reflected_power_percentage(s11_db[target_index]):.2f}%")    
     if np.isclose(frequencies[target_index], target_freq, rtol=0, atol=1):
         print(f"S11 at {target_freq / 1e9:.3f} GHz: {s11_db[target_index]:.3f} dB")
     else:
         print(f"Target frequency of {target_freq / 1e9:.3f} GHz was not sampled.")
+    print(f"VSWR at {target_freq / 1e9:.3f}: {vswr(s11_db[target_index]):.2f}")
+    print(f"−10 dB bandwidth (interpolated): ")
     
-
 
 
 if __name__ == "__main__":
