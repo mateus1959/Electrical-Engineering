@@ -462,3 +462,22 @@ def calculate_bandwidth(
     bandwidth = f_upper - f_lower
 
     return float(f_lower), float(f_upper), float(bandwidth)
+
+def input_impedance(s11: complex, z0: float) -> complex:
+    """Calculate the complex input impedance of a one-port network.
+
+    Args:
+        s11 (complex): Complex reflection coefficient.
+        z0 (float): Real reference impedance in ohms (Ω).
+
+    Returns:
+        complex: Input impedance in ohms (Ω), expressed
+            as R_in + jX_in.
+    """
+    if z0 <= 0:
+        raise ValueError("Reference impedance must be positive.")
+
+    if s11 == 1:
+        raise ValueError("Input impedance is infinite for S11 = 1.")
+
+    return z0 * (1 + s11) / (1 - s11)
