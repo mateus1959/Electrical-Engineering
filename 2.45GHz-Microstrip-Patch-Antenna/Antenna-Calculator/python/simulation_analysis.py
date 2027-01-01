@@ -41,8 +41,6 @@ def main():
     z_in = input_impedance(s11_target, z0)
     r_in = z_in.real
     x_in = z_in.imag
-    f_lower, f_upper, bandwidth = calculate_bandwidth(network.f, network.s_db[:, 0, 0]) # -10 dB bandwidth interpolated
-
 
     print(f"Number of frequency points: {len(frequencies)}")
     print(f"Reference impedance: {network.z0[0, 0].real:.2f} Ω")
@@ -60,10 +58,17 @@ def main():
         print(f"Input reactance at {target_freq / 1e9:.3f} GHz: {x_in:.2f} Ω")
     else:
         print(f"Target frequency of {target_freq / 1e9:.3f} GHz was not sampled.")
-
-    # print(f"Lower frequency: {f_lower / 1e9:.6f} GHz")
-    # print(f"Upper frequency: {f_upper / 1e9:.6f} GHz")
-    print(f"-10 dB bandwidth: {bandwidth / 1e6:.3f} MHz")
+    
+    # Calculate and display bandwidth if the -10 dB 
+    # threshold crossings can be determined.
+    try:
+        f_lower, f_upper, bandwidth = calculate_bandwidth(
+            frequencies, s11_db
+        )
+    except ValueError as error:
+        print(f"-10 dB bandwidth: N/A ({error})")
+    else:
+        print(f"-10 dB bandwidth: {bandwidth / 1e6:.3f} MHz")
     
 
 
