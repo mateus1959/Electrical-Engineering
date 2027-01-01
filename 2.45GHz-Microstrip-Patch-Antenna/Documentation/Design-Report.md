@@ -392,7 +392,28 @@ After the corrections, I run simulation 4, repeating the 2.2–2.7 GHz frequency
 
 <img src="images/media/image7.png" style="width:7.5in;height:1.49236in" />
 
+Based on these results, we confirm that the oversized ground pin was not the sole cause of the capacitive input impedance. The input reactance remains negative across all 101 sampled frequencies in Run-04. Its closest approach to zero is −27.14 Ω at 2.490 GHz.
+
 ## 5.c Antenna Geometry Optimization
+
+### Patch Length Sweep
+
+Following the corrected excitation port configuration in Run-04, the minimum sampled S₁₁ occurs at 2.475 GHz, while the input impedance at the target operating frequency of 2.45 GHz is 47.51 − j38.75 Ω.
+
+Since the patch length primarily controls the fundamental resonant frequency, I investigate its influence on the antenna's impedance response through a controlled parametric sweep. The hypothesis is that increasing the patch length may shift the impedance response toward lower frequencies.
+
+I vary the physical patch length by ±0.300 mm relative to its analytical baseline of 28.4911 mm, while keeping the patch width, inset depth, feed geometry, ground plane dimensions, substrate properties, and excitation port configuration unchanged.
+
+The results will be compared in terms of input impedance, S₁₁, and impedance bandwidth to determine how patch length affects antenna performance:
+
+|  | **Baseline (Run-04)** | **Run-05 Plus 0p3** | **Run-06 Minus 0p3** |
+|:---|:---|:---|:---|
+| Frequency of Min. S<sub>11</sub> | 2.4750 GHz | 2.4500 GHz | 2.5000 GHz |
+| Minimum S<sub>11</sub> | -11.123 dB | -11.747 dB | -10.500 dB |
+| Reflected Power (2.45 GHz) | 13.70% | 6.69% | 27.76% |
+| S<sub>11</sub> (2.45 GHz) | -8.634 dB | -11.747 dB | -5.566 dB |
+| VSWR (2.45 GHz) | 2.18 | 1.70 | 3.23 |
+| -10 dB bandwidth | 30.489 MHz | 37.021 MHz | 20.981 MHz |
 
 ## 5.d Final Simulation Results
 
