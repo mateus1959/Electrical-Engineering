@@ -382,7 +382,11 @@ For strip conductors such as my microstrip feed line, ADS Momentum typically res
 
 2.  Reference offset to 0
 
-I do not modify any other parameters. My idea is to isolate the effect of TML calibration and determine whether the previously observed capacitive reactance was influenced by the excitation method. I run simulation 3, all results are available [here](https://github.com/mateus1959/Electrical-Engineering/tree/61fb469c08e326cea04cc8bd4fcbb0f548d74ebb/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-03). But when running simulation 3 I get …
+I do not modify any other parameters. My idea is to isolate the effect of TML calibration and determine whether the previously observed capacitive reactance was influenced by the excitation method. I run simulation 3, all results are available [here](https://github.com/mateus1959/Electrical-Engineering/tree/61fb469c08e326cea04cc8bd4fcbb0f548d74ebb/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-03).
+
+But when running simulation 3 I identify through a warning a significant problem with my simulation port configuration. My antenna operates at 2.45 GHz, but Momentum warns that my negative pin becomes electrically large above 0.35865 GHz. [Keysight Technologies warns](https://github.com/mateus1959/Electrical-Engineering/blob/939f6a5abb9357f232f4d57400354d912d42a027/2.45GHz-Microstrip-Patch-Antenna/Documentation/Keysight_Application_note.pdf) that “if a layout pin is placed on the edge of a metal polygon, then by default, the entire edge will be used to excite the structure. Therefore, the edge should be smaller than 10% of the wavelength at the highest simulation frequency. Because of this, special care is needed when placing edge pins on large pieces of metal, such as finite ground planes.” To fix this problem I define a custom, narrower edge pin for P2 instead of allowing Momentum to use the entire ground plane edge. I draw a polyline along the ground plane edge over the microstrip feed line width only.
+
+Additionally, since my antenna uses a finite ground plane with explicit positive and negative terminals, Direct is the more appropriate starting configuration under Keysight's documented guidelines.
 
 ## 5.c Antenna Geometry Optimization
 
