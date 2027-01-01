@@ -4,3 +4,6 @@ __pycache__/
 
 # Work-in-progress documentation
 Documentation/**/*.docx
+
+# ADS Data Display backup files
+*.dds~
