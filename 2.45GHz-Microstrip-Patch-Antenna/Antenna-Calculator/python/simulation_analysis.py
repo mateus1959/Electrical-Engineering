@@ -1,5 +1,5 @@
 from pathlib import Path
-from utils import reflected_power_percentage, vswr 
+from utils import reflected_power_percentage, vswr, calculate_bandwidth
 import numpy as np
 import skrf as rf # This line imports the scikit-rf library and assigns it the alias rf
 import argparse
@@ -31,6 +31,8 @@ def main():
     min_index = np.argmin(s11_db) # Find the index of the minimum sampled S11
     target_freq = 2.45e9  # Target operating frequency (Hz)
     target_index = np.argmin(np.abs(frequencies - target_freq)) # Index of target frequency
+    f_lower, f_upper, bandwidth = calculate_bandwidth(network.f, network.s_db[:, 0, 0]) # -10 dB bandwidth interpolated
+
 
     print(f"Number of frequency points: {len(frequencies)}")
     print(f"Reference impedance: {network.z0[0, 0].real:.2f} Ω")
@@ -42,7 +44,9 @@ def main():
     else:
         print(f"Target frequency of {target_freq / 1e9:.3f} GHz was not sampled.")
     print(f"VSWR at {target_freq / 1e9:.3f}: {vswr(s11_db[target_index]):.2f}")
-    print(f"−10 dB bandwidth (interpolated): ")
+    # print(f"Lower frequency: {f_lower / 1e9:.6f} GHz")
+    # print(f"Upper frequency: {f_upper / 1e9:.6f} GHz")
+    print(f"-10 dB bandwidth: {bandwidth / 1e6:.3f} MHz")
     
 
 
