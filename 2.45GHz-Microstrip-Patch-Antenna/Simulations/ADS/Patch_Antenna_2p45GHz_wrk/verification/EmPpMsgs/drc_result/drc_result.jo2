@@ -1,1 +1,4 @@
 (resolution 10000)
+(line 255
+  (data -15040 -100000 15040 -100000)
+  (label "drc_result/000000/ Polyline(s) and/or wire(s) containing edge (-1.5040,-10.0000) -> (1.5040,-10.0000) on STRIP layer <mask 3> have been ignored_1" 126 0 -100000))
