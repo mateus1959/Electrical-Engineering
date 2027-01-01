@@ -1,6 +1,7 @@
 import math
 import scipy.integrate
 import scipy.special
+import numpy as np
 
 # Physical constants
 MU_0 = 4 * math.pi * 1e-7  # Permeability of free space (H/m)
@@ -376,3 +377,88 @@ def reflected_power_percentage(s11_db):
     """
 
     return 100 * 10 ** (s11_db / 10)
+
+def vswr(s11_db: float) -> float:
+    """
+    Calculate the voltage standing wave ratio (VSWR).
+
+    Args:
+        s11_db: S11 magnitude in decibels (dB).
+
+    Returns:
+        VSWR as a dimensionless ratio.
+
+    Raises:
+        ValueError: If s11_db is positive.
+    """
+    if s11_db > 0:
+        raise ValueError("S11 must be non-positive for a passive antenna.")
+
+    gamma_mag = 10 ** (s11_db / 20)
+
+    if gamma_mag == 1:
+        return float("inf")
+
+    return (1 + gamma_mag) / (1 - gamma_mag)
+
+def calculate_bandwidth(
+    frequencies: np.ndarray,
+    s11_db: np.ndarray,
+    threshold_db: float = -10.0
+) -> tuple[float, float, float]:
+    """
+    Calculate bandwidth around the minimum S11 using
+    linear interpolation.
+
+    Args:
+        frequencies: Frequency samples in Hz.
+        s11_db: S11 magnitude samples in dB.
+        threshold_db: Bandwidth threshold in dB.
+
+    Returns:
+        Lower frequency, upper frequency, and bandwidth
+        in Hz.
+
+    Raises:
+        ValueError: If the bandwidth cannot be determined.
+    """
+    if len(frequencies) != len(s11_db) or len(frequencies) < 3:
+        raise ValueError("Invalid input arrays.")
+
+    if not np.all(np.diff(frequencies) > 0):
+        raise ValueError("Frequencies must be strictly increasing.")
+
+    min_idx = np.argmin(s11_db)
+
+    if s11_db[min_idx] >= threshold_db:
+        raise ValueError("S11 does not fall below the threshold.")
+
+    # Locate the lower crossing
+    left = min_idx
+    while left > 0 and s11_db[left] <= threshold_db:
+        left -= 1
+
+    # Locate the upper crossing
+    right = min_idx
+    while right < len(s11_db) - 1 and s11_db[right] <= threshold_db:
+        right += 1
+
+    if s11_db[left] <= threshold_db or s11_db[right] <= threshold_db:
+        raise ValueError("Frequency sweep does not capture both crossings.")
+
+    # Interpolate the crossing frequencies
+    f_lower = np.interp(
+        threshold_db,
+        [s11_db[left + 1], s11_db[left]],
+        [frequencies[left + 1], frequencies[left]]
+    )
+
+    f_upper = np.interp(
+        threshold_db,
+        [s11_db[right - 1], s11_db[right]],
+        [frequencies[right - 1], frequencies[right]]
+    )
+
+    bandwidth = f_upper - f_lower
+
+    return float(f_lower), float(f_upper), float(bandwidth)
