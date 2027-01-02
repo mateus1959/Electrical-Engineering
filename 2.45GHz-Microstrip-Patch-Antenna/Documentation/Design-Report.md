@@ -474,7 +474,7 @@ Given the improvements observed in Run-09, I investigate whether a further reduc
 
 Simulation record: [Run-10](https://github.com/mateus1959/Electrical-Engineering/tree/main/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-10)
 
-I run another simulation, Run-11, experimenting with another 0.5 mm decrease in inset depth. The objective is to explore the trend of decreasing the inset depth improving impedance matching. The results are very positive: S<sub>11</sub>, reflected power, VSWR have all decreased, the input impedance gets closer to the reference of 50 +j0 Ω, and the bandwidth widens. See results below:
+To further investigate the relationship between inset depth and impedance matching, I perform Run-11 by decreasing the inset depth from 9.593 mm to 9.093 mm while keeping all other independent geometry and simulation parameters unchanged. At the target operating frequency of 2.45 GHz, S₁₁ decreases from −15.530 dB to −17.596 dB, corresponding to a 37.9% reduction in reflected power relative to Run-10. The input impedance approaches the desired value of 50 + j0 Ω, while the −10 dB impedance bandwidth increases from 61.470 MHz to 69.866 MHz. Although the frequency of minimum S₁₁ shifts to 2.460 GHz, impedance matching at the target operating frequency continues to improve. I therefore select Run-11 as the new optimization baseline for further investigation.
 
 | **Parameter** | **Run-10** | **Run-11** |  |
 |----|:--:|:--:|----|
