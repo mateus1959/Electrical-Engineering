@@ -539,7 +539,7 @@
     <MomLayout version="1.0">
       <workspaceText>C:\Users\mateu\OneDrive - University of South Florida\Electrical-Engineering\2.45GHz-Microstrip-Patch-Antenna\Simulations\ADS\Patch_Antenna_2p45GHz_wrk</workspaceText>
       <libraryText>Patch_Antenna_2p45GHz_lib</libraryText>
-      <cellText>Inset_Fed_Patch_Inset_Depth_9p093</cellText>
+      <cellText>Inset_Fed_Patch_L_Plus_0p3_Y0_Minus_1p5</cellText>
       <viewText>layout</viewText>
     </MomLayout>
     <MomOptions version="1.0">
@@ -1128,7 +1128,7 @@
       <preferCircuitPartitioning>False</preferCircuitPartitioning>
       <requiresCosimulation>False</requiresCosimulation>
       <definedBy>0</definedBy>
-      <topLibCellView>Patch_Antenna_2p45GHz_lib:Inset_Fed_Patch_Inset_Depth_9p093:layout</topLibCellView>
+      <topLibCellView>Patch_Antenna_2p45GHz_lib:Inset_Fed_Patch_L_Plus_0p3_Y0_Minus_1p5:layout</topLibCellView>
       <forcedEmOnly>False</forcedEmOnly>
       <policySwitchList></policySwitchList>
       <autoZoomInLayout>False</autoZoomInLayout>
