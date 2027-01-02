@@ -1,0 +1,10 @@
+Number of frequency points: 101
+Reference impedance: 50.00 Ω
+Frequency of Minimum S11: 2.4500 GHz
+Minimum S11: -9.205 dB
+S11 at 2.450 GHz: -9.205 dB
+Reflected power at 2.450 GHz: 12.01%
+VSWR at 2.450: 2.06
+Input resistance at 2.450 GHz: 66.52 Ω
+Input reactance at 2.450 GHz: -39.28 Ω
+-10 dB bandwidth: N/A (S11 does not fall below the threshold.)
