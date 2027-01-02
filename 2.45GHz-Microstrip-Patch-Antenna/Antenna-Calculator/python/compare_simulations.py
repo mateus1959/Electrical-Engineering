@@ -1,3 +1,49 @@
+"""
+Compare the frequency-dependent S11 responses of two one-port RF simulations.
+
+This program accepts two Touchstone (.s1p) files as command-line
+arguments and loads their S-parameter data using the scikit-rf library.
+
+Before performing the comparison, the program verifies that both
+simulations contain identical frequency points to ensure that their
+S11 values are compared at the same frequencies.
+
+Two comparison metrics are calculated:
+
+1. Complex S11 difference:
+   The magnitude of the difference between the complex S11 values
+   at each frequency. This metric accounts for differences in both
+   magnitude and phase and is dimensionless.
+
+2. S11 magnitude difference in decibels:
+   The absolute difference between the S11 magnitudes expressed
+   in decibels at each frequency. This metric does not account
+   for phase differences.
+
+The maximum value of each difference is displayed in the terminal,
+providing a quantitative measure of the greatest discrepancy
+between the two simulated frequency responses.
+
+This program is intended to support antenna geometry optimization,
+simulation reproducibility, and the detection of unintended or
+ineffective geometry modifications.
+
+Requirements:
+    - NumPy
+    - scikit-rf
+    - Two valid one-port Touchstone files with identical frequency
+      points and equivalent reference impedances.
+
+Usage:
+    python compare_simulations.py <file1.s1p> <file2.s1p>
+
+Raises:
+    ValueError:
+        If the simulation frequency points do not match.
+
+The program terminates with an error message if either input
+file cannot be found.
+"""
 import argparse
 from pathlib import Path
 import numpy as np
@@ -17,6 +63,9 @@ try:
     run2 = rf.Network(str(args.file2))
 except FileNotFoundError as error:
     parser.error(str(error))
+
+if not np.allclose(run1.z0, run2.z0):
+    raise ValueError("Reference impedances do not match.")
 
 # Verify that both simulations use identical frequency points.
 if not np.array_equal(run1.f, run2.f):
