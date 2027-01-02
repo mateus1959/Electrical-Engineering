@@ -414,19 +414,19 @@ Z_{in} = 50\frac{1 + S_{11}}{1 - S_{11}}
 
 Results are in the following table:
 
-|  | **Baseline (Run-04)** | **Run-05 Plus 0p3** | **Run-06 Minus 0p3** |
-|:---|:---|:---|:---|
+| **Paremeter** | **Baseline (Run-04)** | **Run-05 Plus 0p3** | **Run-06 Minus 0p3** |
+|----|:--:|:--:|:--:|
 | Patch length (mm) | 28.4911 | 28.7911 | 28.1911 |
-| Frequency of Min. S<sub>11</sub> | 2.4750 GHz | 2.4500 GHz | 2.5000 GHz |
-| Minimum S<sub>11</sub> | -11.123 dB | -11.747 dB | -10.500 dB |
+| Frequency of Min. S11 | 2.4750 GHz | 2.4500 GHz | 2.5000 GHz |
+| Minimum S11 | -11.123 dB | -11.747 dB | -10.500 dB |
 | Reflected Power (2.45 GHz) | 13.70% | 6.69% | 27.76% |
-| S<sub>11</sub> (2.45 GHz) | -8.634 dB | -11.747 dB | -5.566 dB |
+| S11 (2.45 GHz) | -8.634 dB | -11.747 dB | -5.566 dB |
 | VSWR (2.45 GHz) | 2.18 | 1.70 | 3.23 |
 | -10 dB bandwidth | 30.489 MHz | 37.021 MHz | 20.981 MHz |
 | Input Resistence | 47.51 Ω | 64.77 Ω | 35.75 Ω |
 | Input Reactance | −38.75 Ω | −26.65 Ω | −50.44 Ω |
 
-All simulation run 05 results are available [here](https://github.com/mateus1959/Electrical-Engineering/tree/78a6ce35b14b6bd8df004729f6ba047be12fadf6/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-05). All simulation run 06 results are available [here](https://github.com/mateus1959/Electrical-Engineering/tree/78a6ce35b14b6bd8df004729f6ba047be12fadf6/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-06).
+Simulation records: [Run-05](https://github.com/mateus1959/Electrical-Engineering/tree/main/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-05), [Run-06](https://github.com/mateus1959/Electrical-Engineering/tree/main/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-06).
 
 Run-05 is selected as the new baseline for subsequent geometry optimization because it achieves the minimum sampled S₁₁ of −11.747 dB at the target operating frequency of 2.45 GHz, satisfying the −10 dB design requirement. However, its input impedance of 64.77 − j26.65 Ω indicates that further impedance matching is possible. I therefore retain the patch length of 28.7911 mm and proceed with a controlled inset-depth sweep of ±0.5 mm to investigate its influence on input impedance, S₁₁, and impedance bandwidth while keeping all other independent design parameters unchanged.
 
@@ -457,6 +457,22 @@ I retain Run-08 for traceability but exclude it as an independent geometry varia
 Simulation records: [Run-07](https://github.com/mateus1959/Electrical-Engineering/tree/main/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-07), [Run-08](https://github.com/mateus1959/Electrical-Engineering/tree/main/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-08), [Run-09](https://github.com/mateus1959/Electrical-Engineering/tree/main/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-09).
 
 The corrected Run-09 demonstrates that decreasing the inset depth by 0.500 mm improves impedance matching at the target operating frequency. Relative to Run-05, S₁₁ at 2.45 GHz decreases from −11.747 dB to −13.364 dB, while the −10 dB impedance bandwidth increases from 37.021 MHz to 50.886 MHz. Both the input resistance and reactance move closer to the desired impedance of 50 + j0 Ω. Although the frequency of minimum S₁₁ shifts to 2.455 GHz, the antenna exhibits improved matching at the target operating frequency. I therefore select Run-09 as the new optimization baseline for subsequent geometry investigations.
+
+Given the improvements observed in Run-09, I investigate whether a further reduction in inset depth can improve impedance matching at the target operating frequency. For Run-10, I decrease the inset depth by an additional 0.500 mm, from 10.093 mm to 9.593 mm, while keeping all other independent geometry and simulation parameters unchanged. The objective is to determine whether this modification brings the input impedance closer to 50 + j0 Ω, further reduces S₁₁ at 2.45 GHz, and improves the −10 dB impedance bandwidth. Although the previous results suggest that decreasing the inset depth improves impedance matching, this trend must be experimentally verified through further electromagnetic simulation.
+
+| **Parameter** | **Run-05 (Baseline)** | **Run-09** | **58.25Run-10** |
+|----|:--:|:--:|:--:|
+| Inset depth (mm) | 10.593 | 10.093 |  |
+| Frequency of minimum S₁₁ (GHz) | 2.450 | 2.4550 | 2.4550 |
+| Minimum S₁₁ (dB) | −11.747 | -13.739 | -16.273 |
+| S₁₁ at 2.45 GHz (dB) | −11.747 | -13.364 | -15.530 |
+| Input resistance at 2.45 GHz (Ω) | 64.77 | 60.60 | 58.25 |
+| Input reactance at 2.45 GHz (Ω) | −26.65 | -21.75 | -16.35 |
+| Reflected power at 2.45 GHz (%) | 6.69 | 4.61% | 2.80% |
+| VSWR at 2.45 GHz | 1.70 | 1.55 | 1.40 |
+| −10 dB bandwidth (MHz) | 37.021 | 50.886 | 61.470 |
+
+Simulation record: [Run-10](https://github.com/mateus1959/Electrical-Engineering/tree/main/2.45GHz-Microstrip-Patch-Antenna/Simulations/ADS/Results/Run-10)
 
 ## 5.d Final Simulation Results
 
